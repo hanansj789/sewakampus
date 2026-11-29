@@ -90,3 +90,11 @@ Pada 24 November 2026 PR14-06/07 dibuat pada branch `feature/pr14-local-login-ro
 
 - Gap G-02 sampai G-11 tidak boleh ditutup dengan asumsi. Setiap penutupan butuh file atau keputusan baru.
 - Konflik baru dicatat di sini lebih dulu, lalu keputusannya dipindahkan ke `DECISIONS.md`.
+
+## 29 November 2026 — cakupan polish dan Gate 1 (ditutup)
+
+Handoff UI/kode §1–3 mengarahkan perubahan pada UI dan kode lima alur yang sudah ada, sementara P13-STATUS dan checklist Gate 1 masih mencatat penilaian dosen belum dilakukan. AGENTS.md dan CR-003/SK-020 membatasi penulisan kode alur Must sebelum penilaian.
+
+Pemilik proyek menyatakan pada 29 November 2026 bahwa dosen sudah menilai Gate 1. Keputusan: perapian UI dan refaktor kode lima alur yang sudah ada diizinkan, tanpa menambah fitur. Warna atau status penilaian tidak disampaikan, sehingga tidak dicatat dan tidak disimpulkan di repo.
+
+Dicatat sebagai SK-029. Konflik ditutup; perubahan aplikasi boleh dimulai.
