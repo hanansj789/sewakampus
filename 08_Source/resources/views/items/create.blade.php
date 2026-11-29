@@ -16,9 +16,10 @@
                 <label for="photo">Foto barang</label>
                 <input id="photo" name="photo" type="file" accept="image/jpeg,image/png"
                        data-photo-input data-photo-preview="#photo-preview-create"
-                       @error('photo') aria-invalid="true" aria-describedby="photo-error" @enderror>
+                       aria-describedby="photo-hint{{ $errors->has('photo') ? ' photo-error' : '' }}"
+                       @error('photo') aria-invalid="true" @enderror>
                 <img id="photo-preview-create" class="photo-preview" alt="Pratinjau foto yang dipilih" hidden>
-                <p class="field-hint">JPG atau PNG, maksimal 5 MB. Foto pertama menjadi foto utama.</p>
+                <p class="field-hint" id="photo-hint">JPG atau PNG, maksimal 5 MB. Foto pertama menjadi foto utama.</p>
                 @error('photo')<p class="field-error" id="photo-error">{{ $message }}</p>@enderror
             </div>
 

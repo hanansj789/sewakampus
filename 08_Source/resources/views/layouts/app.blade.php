@@ -17,12 +17,12 @@
             <a href="{{ route('items.index', ['mine' => 1]) }}" @class(['is-current' => request()->boolean('mine')])>Barang saya</a>
             <a href="{{ route('bookings.index') }}" @class(['is-current' => request()->routeIs('bookings.*')])>Pengajuan</a>
             <a class="primary-action" href="{{ route('items.create') }}">Tambah barang</a>
-        </nav>
 
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="secondary-action" type="submit">Keluar</button>
-        </form>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button class="secondary-action" type="submit">Keluar</button>
+            </form>
+        </nav>
     </header>
 
     <main class="page-main">

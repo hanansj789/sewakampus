@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\KeycloakAuthController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\HandoverController;
-use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\ReviewController;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/login', 'auth.login')->name('login');
 

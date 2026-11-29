@@ -47,6 +47,16 @@ class ItemListingTest extends TestCase
         $this->actingAs($this->student())->get('/items')->assertOk();
     }
 
+    public function test_catalog_marks_the_current_page_and_labels_navigation_in_indonesian(): void
+    {
+        $this->actingAs($this->student())->get('/items?page=2')
+            ->assertOk()
+            ->assertSee('aria-label="Halaman katalog"', false)
+            ->assertSee('aria-current="page">2', false)
+            ->assertSee('Sebelumnya')
+            ->assertSee('Berikutnya');
+    }
+
     public function test_listing_with_photo_is_active_and_visible_in_catalog(): void
     {
         Storage::fake('local');
@@ -67,7 +77,9 @@ class ItemListingTest extends TestCase
         $this->assertTrue($item->photos->first()->is_primary);
         Storage::disk('local')->assertExists($item->photos->first()->file_path);
 
-        $this->actingAs($student)->get('/items')->assertSee('Kamera uji M1');
+        $this->actingAs($student)->get('/items')
+            ->assertSee('Kamera uji M1')
+            ->assertSee('Kondisi: Baik');
     }
 
     public function test_listing_without_photo_is_draft_and_hidden_from_catalog(): void
@@ -207,6 +219,7 @@ class ItemListingTest extends TestCase
             ->get('/items/create')
             ->assertOk()
             ->assertSee('data-photo-input', false)
+            ->assertSee('aria-describedby="photo-hint"', false)
             ->assertSee('photo-preview-create', false);
     }
 }

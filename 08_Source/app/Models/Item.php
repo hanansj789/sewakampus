@@ -10,6 +10,12 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Item extends Model
 {
+    public const CONDITION_LABELS = [
+        'NEW' => 'Baru',
+        'GOOD' => 'Baik',
+        'FAIR' => 'Cukup',
+    ];
+
     protected $table = 'items';
 
     protected $guarded = [];
@@ -33,7 +39,6 @@ class Item extends Model
     {
         return $this->hasOne(ItemPhoto::class)->where('is_primary', true);
     }
-
 
     public function availabilities(): HasMany
     {
