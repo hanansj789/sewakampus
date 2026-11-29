@@ -11,7 +11,12 @@ document.addEventListener('change', function (event) {
         return;
     }
 
-    const file = input.files && input.files[0];
+    const previousUrl = preview.getAttribute('src');
+    if (previousUrl) {
+        URL.revokeObjectURL(previousUrl);
+    }
+
+    const file = input.files?.[0];
     if (!file || !file.type.startsWith('image/')) {
         preview.hidden = true;
         preview.removeAttribute('src');
