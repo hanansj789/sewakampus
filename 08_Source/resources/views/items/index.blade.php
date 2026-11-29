@@ -56,6 +56,7 @@
                                 <span class="deposit">Deposit Rp{{ number_format((float) $item->deposit_amount, 0, ',', '.') }}</span>
                             </p>
 
+                            <p class="item-detail">Kondisi: {{ \App\Models\Item::CONDITION_LABELS[$item->condition] ?? 'Tidak diketahui' }}</p>
                             <p class="item-detail">Serah terima: {{ $item->pickup_point }}</p>
                             <p class="item-detail">Pemilik: {{ $item->owner?->full_name ?? 'Tidak diketahui' }}</p>
 
@@ -67,7 +68,7 @@
                 @endforeach
             </ul>
 
-            <div class="pagination-wrap">{{ $items->links() }}</div>
+            {{ $items->links('items.pagination') }}
         @endif
     </section>
 @endsection
