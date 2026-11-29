@@ -67,7 +67,7 @@
                 @endforeach
             </ul>
 
-            <div class="pagination-wrap">{{ $items->links() }}</div>
+            {{ $items->links('items.pagination') }}
         @endif
     </section>
 @endsection
