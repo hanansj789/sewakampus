@@ -10,6 +10,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class HandoverTest extends TestCase
@@ -293,7 +294,7 @@ class HandoverTest extends TestCase
         $this->actingAs($this->owner())->post("/bookings/{$booking->id}/handovers/{$return->id}/confirm");
 
         Deposit::query()->create([
-            'public_id' => (string) \Illuminate\Support\Str::ulid(),
+            'public_id' => (string) Str::ulid(),
             'booking_id' => $booking->id,
             'amount' => 100000,
             'status' => 'HELD',

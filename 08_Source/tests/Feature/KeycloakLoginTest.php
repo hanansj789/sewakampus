@@ -144,7 +144,7 @@ class KeycloakLoginTest extends TestCase
             'email' => $email,
             'email_verified' => $verified,
         ];
-        $identity = (new OidcUser())
+        $identity = (new OidcUser)
             ->setRaw($claims)
             ->map(['id' => $claims['sub'], 'email' => $email, 'name' => 'Test User'])
             ->setToken('access-token')

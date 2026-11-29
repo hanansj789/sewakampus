@@ -40,7 +40,6 @@ class Item extends Model
         return $this->hasOne(ItemPhoto::class)->where('is_primary', true);
     }
 
-
     public function availabilities(): HasMany
     {
         return $this->hasMany(ItemAvailability::class);

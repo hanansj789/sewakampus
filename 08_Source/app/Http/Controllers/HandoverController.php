@@ -137,6 +137,7 @@ class HandoverController extends Controller
 
             if ($handover->direction === 'OUT') {
                 $this->transition($booking, $user->id, 'HANDED_OVER', 'Serah terima dikonfirmasi kedua pihak.');
+
                 return;
             }
 
