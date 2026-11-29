@@ -34,6 +34,12 @@
     border-block-end-color: var(--color-accent);
 }
 
+.header-nav .primary-action {
+    width: auto;
+    margin-block-start: 0;
+    padding-inline: 1rem;
+}
+
 .page-heading {
     display: flex;
     align-items: end;
@@ -318,7 +324,6 @@ h2 { font-size: 1.25rem; }
     }
 
     .header-nav {
-        order: 3;
         width: 100%;
         gap: 0.5rem;
     }
