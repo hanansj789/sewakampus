@@ -1,6 +1,6 @@
 # Gate 1 Design Review — Checklist
 
-**Status:** Siap diajukan (internal). Gate 1 belum dinilai dosen.
+**Status:** Sudah dinilai dosen pada 29 November 2026 (disampaikan pemilik). Warna/status tidak dicatat di repo. Status internal di bawah adalah keadaan sebelum penilaian.
 **Tanggal penilaian internal:** 24 November 2026
 **Dasar resmi:** `Skenario_Project ASP R001.txt` hlm. 17.
 
@@ -34,7 +34,7 @@ Status internal yang dipakai di sini hanya tiga: **Siap diajukan**, **Bersyarat*
 
 Yang bisa dikatakan jujur saat ini: fondasi dokumen dan repo lokal sudah berdiri, lima Must sudah terkunci, audit 35 butir sudah selesai, use case, user story, dan diagram use case sudah ada, kontrak foto kondisi sudah diperbaiki, BPMN dua proses sudah dipisah, struktur aplikasi dan ADR-002 sudah ditulis, opsi hosting punya harga publik bertanggal, serta charter memiliki empat file bukti tanda tangan. DDL dan seed telah diuji di MySQL 8.0.43. Vision, MoSCoW, DoD, dan charter sudah final internal pada 24 November 2026. Yang masih belum: nama dan tanggal peserta UAT, penawaran biaya hosting, dan keputusan Gate 1 dari dosen.
 
-Gate 1 belum dinilai dosen dan tidak diberi status warna. Review silang P13 telah dilakukan (SK-024); status "Selesai" adalah hasil review internal, bukan penilaian dosen. Scaffold PR14-06/07 sudah dikerjakan lebih dulu lewat pengecualian CR-003/SK-020; Must produk tetap belum boleh dibuat sebelum Gate 1 dinilai.
+Gate 1 sudah dinilai dosen pada 29 November 2026; warna tidak dicatat di repo. Review silang P13 telah dilakukan (SK-024); status "Selesai" adalah hasil review internal, bukan penilaian dosen. Scaffold PR14-06/07 sudah dikerjakan lebih dulu lewat pengecualian CR-003/SK-020; Setelah penilaian, perubahan UI dan refaktor kode diizinkan lewat SK-029, tanpa menambah fitur.
 
 ## D. Urutan penutupan yang disarankan
 
