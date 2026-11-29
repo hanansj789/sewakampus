@@ -8,6 +8,7 @@
 
 .page-main > * {
     width: min(100%, 72rem);
+    min-inline-size: 0;
     margin-inline: auto;
 }
 
@@ -220,6 +221,10 @@ h2 { font-size: 1.25rem; }
     color: inherit;
 }
 
+.field input[type="file"] {
+    min-inline-size: 0;
+}
+
 .field textarea {
     min-block-size: 6rem;
     resize: vertical;
@@ -283,9 +288,16 @@ h2 { font-size: 1.25rem; }
 }
 
 @media (max-width: 640px) {
+    .site-header-actions {
+        flex-wrap: wrap;
+        padding-block: 0.75rem;
+        row-gap: 0.5rem;
+    }
+
     .header-nav {
         order: 3;
         width: 100%;
+        gap: 0.5rem;
     }
 
     .page-heading {
