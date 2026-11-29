@@ -47,6 +47,16 @@ class ItemListingTest extends TestCase
         $this->actingAs($this->student())->get('/items')->assertOk();
     }
 
+    public function test_catalog_marks_the_current_page_and_labels_navigation_in_indonesian(): void
+    {
+        $this->actingAs($this->student())->get('/items?page=2')
+            ->assertOk()
+            ->assertSee('aria-label="Halaman katalog"', false)
+            ->assertSee('aria-current="page">2', false)
+            ->assertSee('Sebelumnya')
+            ->assertSee('Berikutnya');
+    }
+
     public function test_listing_with_photo_is_active_and_visible_in_catalog(): void
     {
         Storage::fake('local');
