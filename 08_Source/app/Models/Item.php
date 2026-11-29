@@ -10,6 +10,12 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Item extends Model
 {
+    public const CONDITION_LABELS = [
+        'NEW' => 'Baru',
+        'GOOD' => 'Baik',
+        'FAIR' => 'Cukup',
+    ];
+
     protected $table = 'items';
 
     protected $guarded = [];

@@ -77,7 +77,9 @@ class ItemListingTest extends TestCase
         $this->assertTrue($item->photos->first()->is_primary);
         Storage::disk('local')->assertExists($item->photos->first()->file_path);
 
-        $this->actingAs($student)->get('/items')->assertSee('Kamera uji M1');
+        $this->actingAs($student)->get('/items')
+            ->assertSee('Kamera uji M1')
+            ->assertSee('Kondisi: Baik');
     }
 
     public function test_listing_without_photo_is_draft_and_hidden_from_catalog(): void

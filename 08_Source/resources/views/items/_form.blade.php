@@ -34,9 +34,9 @@
         <label for="condition">Kondisi</label>
         <select id="condition" name="condition" required
                 @error('condition') aria-invalid="true" aria-describedby="condition-error" @enderror>
-            <option value="NEW" @selected(old('condition', $item?->condition) === 'NEW')>Baru</option>
-            <option value="GOOD" @selected(old('condition', $item?->condition) === 'GOOD')>Baik</option>
-            <option value="FAIR" @selected(old('condition', $item?->condition) === 'FAIR')>Cukup</option>
+            @foreach (\App\Models\Item::CONDITION_LABELS as $value => $label)
+                <option value="{{ $value }}" @selected(old('condition', $item?->condition) === $value)>{{ $label }}</option>
+            @endforeach
         </select>
         @error('condition')<p class="field-error" id="condition-error">{{ $message }}</p>@enderror
     </div>
