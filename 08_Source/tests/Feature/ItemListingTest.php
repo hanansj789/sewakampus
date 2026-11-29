@@ -219,6 +219,7 @@ class ItemListingTest extends TestCase
             ->get('/items/create')
             ->assertOk()
             ->assertSee('data-photo-input', false)
+            ->assertSee('aria-describedby="photo-hint"', false)
             ->assertSee('photo-preview-create', false);
     }
 }
