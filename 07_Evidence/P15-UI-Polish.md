@@ -20,6 +20,8 @@ Suite lokal dijalankan dengan PHP 8.4.4 dari Herd dan MySQL pada port 3311. Pada
 
 Chromium melalui Playwright. Pemeriksaan menggunakan data seed lokal dan sesi mahasiswa yang disiapkan melalui harness pengujian GET di loopback. Bukti ini memeriksa UI setelah masuk. Login OIDC dan pengiriman form dicakup oleh suite otomatis.
 
+**Catatan bukti:** tangkapan layar tidak diambil melalui login OIDC penuh. Sesi disiapkan di loopback, sehingga yang dibuktikan adalah tampilan setelah masuk, bukan alur masuk itu sendiri.
+
 - Katalog, detail dengan kalender, pengajuan, dan form listing muat tanpa gulir horizontal pada 390, 768, dan 1440 px. Sebelum perubahan, form listing pada viewport 390 px melebar sampai 399 px.
 - Tinggi tautan paginasi meningkat dari 17 px menjadi 44 px pada ketiga lebar. Tautan sebelumnya dan berikutnya membawa kembali ke halaman yang benar. Halaman aktif memiliki `aria-current="page"`.
 - Pada ketiga lebar, fokus terlihat dan mengikuti urutan SewaKampus, Katalog, Barang saya, Pengajuan, Tambah barang, Keluar.
