@@ -1,0 +1,68 @@
+**Status:** Ada. Bukti staging menyala ulang, 30 November 2026.
+
+# P15 — Staging Menyala Ulang dengan Tema Baru
+
+**Tanggal:** 30 November 2026
+**Sifat:** bukti teknis. Bukan penilaian Gate 2 atau Gate 3.
+
+## 1. Alamat staging
+
+| Layanan | URL |
+|---|---|
+| Aplikasi | `https://sponsored-pos-melissa-leonard.trycloudflare.com` |
+| Keycloak | `https://davis-serves-scholarship-mice.trycloudflare.com` |
+
+Nama ini sementara. Setiap `cloudflared` dijalankan ulang, ketiga nilai di `.env` dan redirect URI client harus diselaraskan lagi.
+
+## 2. Yang dikerjakan
+
+1. Tema `08_Source/keycloak/themes/sewakampus` disalin ke `themes/` Keycloak, lalu Keycloak dijalankan ulang supaya CSS baru dipakai.
+2. Realm `sewakampus` diisi ulang dari `realm-sewakampus.json` (sumber yang tercatat di runbook), lalu lewat Admin API:
+   - `loginTheme=sewakampus`, `internationalizationEnabled=true`, locale `id` dan `en`, default `id`;
+   - redirect URI client `sewakampus-local` ditambah untuk URL tunnel aplikasi;
+   - `post.logout.redirect.uris` diarahkan ke `/logout/callback` aplikasi.
+3. Laravel dijalankan dengan `APP_ENV=production`, `APP_DEBUG=false`, `DB_PORT=3311`.
+4. `.env` diperbarui: `APP_URL`, `KEYCLOAK_SERVER_URL`, `KEYCLOAK_REDIRECT_URI`.
+
+## 3. Hasil pemeriksaan
+
+| # | Pemeriksaan | Hasil |
+|---|---|---|
+| 1 | Halaman `/login` lewat tunnel | HTTP 200 |
+| 2 | HTTP dipaksa ke HTTPS | HTTP 301 ke `https://.../login` |
+| 3 | Halaman tidak ada | HTTP 404 |
+| 4 | Tamu membuka `/items` | 302 ke `/login` dengan skema https |
+| 5 | Cookie sesi | `secure`, `httponly`, `samesite=lax` |
+| 6 | Form Keycloak | berbahasa Indonesia (`lang=id`), tema SewaKampus |
+| 7 | Login `hanan` lewat dua tunnel | masuk `/student/dashboard` |
+| 8 | Login `admin` lewat dua tunnel | masuk `/admin/dashboard` |
+| 9 | Admin membuka `/student/dashboard` | HTTP 403 |
+| 10 | Keluar | kembali ke `/login` |
+| 11 | Katalog `/items` | 12 kartu tampil |
+| 12 | Lebar 390 dan 1440 px (login) | tanpa overflow horizontal |
+| 13 | Katalog pada 768 px | tanpa overflow horizontal |
+
+Bukti gambar:
+
+- `07_Evidence/screenshots/P15-staging-login-laravel-390.png`
+- `07_Evidence/screenshots/P15-staging-login-keycloak-390.png`
+- `07_Evidence/screenshots/P15-staging-login-keycloak-1440.png`
+- `07_Evidence/screenshots/P15-staging-dashboard-1440.png`
+
+## 4. Catatan jujur
+
+| Hal | Keterangan |
+|---|---|
+| Penyimpanan Keycloak dibangun ulang | Kata sandi admin Keycloak dari periode 27 November tidak tercatat, sedangkan redirect URI tunnel baru harus didaftarkan lewat Admin API. Basis data H2 lama disimpan di `C:/Users/ASUS/tools/keycloak/keycloak-26.4.0/data/h2-lama-1710` dan di `C:/Users/ASUS/tools/keycloak/h2-backup-1710`, tidak dihapus. |
+| Akun uji | `hanan`, `mahesa`, `admin` berasal dari `realm-sewakampus.json`; kata sandi tidak ditulis di dokumen ini. |
+| Kata sandi admin lokal | Hanya untuk mesin pengembangan, disimpan di luar repo. |
+| Uji otomatis | 80 tes dan 252 assertion tetap lulus di mesin yang sama; tidak ada kode aplikasi yang berubah pada pekerjaan ini. |
+| Tunnel sementara | URL berubah setiap `cloudflared` dijalankan ulang. |
+| Keycloak mode dev | H2, bukan basis data produksi. |
+
+## 5. Cara menyalakan ulang
+
+Ikuti `07_Evidence/P14-Staging-Deploy.md` bagian 4, lalu tambahkan dua langkah yang terbukti perlu pada 30 November:
+
+1. Salin tema ke `<KEYCLOAK_HOME>/themes/sewakampus` sebelum Keycloak dijalankan.
+2. Daftarkan redirect URI tunnel baru dan `post.logout.redirect.uris` ke client `sewakampus-local` lewat Admin API.
