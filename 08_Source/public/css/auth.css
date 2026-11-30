@@ -79,6 +79,25 @@ button:focus-visible {
     background: var(--color-bg-surface);
 }
 
+.auth-entry {
+    align-items: start;
+}
+
+.auth-entry .auth-panel {
+    width: min(100%, 30rem);
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.auth-entry h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    line-height: 1.15;
+}
+
+.auth-entry .privacy-note {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: 1rem;
+}
+
 h1 {
     margin: 0;
     font-family: "Playfair Display", Georgia, serif;
