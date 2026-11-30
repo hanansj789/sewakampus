@@ -12,10 +12,10 @@
         <a class="wordmark" href="{{ route('login') }}">SewaKampus</a>
     </header>
 
-    <main class="page-main">
+    <main class="page-main auth-entry">
         <section class="auth-panel" aria-labelledby="page-title">
-            <h1 id="page-title">Masuk</h1>
-            <p class="intro">Gunakan akun kampus untuk melanjutkan ke SewaKampus.</p>
+            <h1 id="page-title">Masuk ke SewaKampus</h1>
+            <p class="intro">Sewa barang dari mahasiswa lain atau tawarkan barang milikmu.</p>
 
             @if ($errors->any())
                 <div class="message message-error" role="alert">{{ $errors->first() }}</div>
@@ -27,7 +27,7 @@
 
             <a class="primary-action" href="{{ route('auth.keycloak.redirect') }}">Masuk dengan akun kampus</a>
 
-            <p class="privacy-note">Autentikasi dikelola Keycloak. SewaKampus tidak menyimpan kata sandi akun kampus.</p>
+            <p class="privacy-note">Layanan masuk dikelola Keycloak. SewaKampus tidak menyimpan kata sandi akun kampus.</p>
         </section>
     </main>
 </body>
