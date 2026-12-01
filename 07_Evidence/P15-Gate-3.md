@@ -1,4 +1,4 @@
-**Status:** Ada. Checklist Gate 3, 27 November 2026. Belum dinilai dosen.
+**Status:** Ada. Checklist Gate 3, disusun 27 November 2026, diperbarui 1 Desember 2026. Belum dinilai dosen.
 
 # P15 — Paket Gate 3 Dry-run Pitch
 
@@ -9,7 +9,7 @@
 
 | # | Butir | Status | Bukti | Yang kurang |
 |---|---|---|---|---|
-| 1 | MVP feature-complete, ter-deploy, bisa diakses dosen | **Siap** | Staging tunnel, lima Must, 76 tes | UAT belum |
+| 1 | MVP feature-complete, ter-deploy, bisa diakses dosen | **Siap** | Staging tunnel (bukti 1 Des 2026), lima Must, 80 tes / 252 assertion | UAT belum |
 | 2 | Laporan UAT dengan bukti dan skor SUS | **Belum** | `07_Evidence/P15-UAT-Plan.md`, `P15-SUS-Template.xlsx` | Sesi UAT dan skor nyata |
 | 3 | Architecture Roadmap dan rencana migrasi | **Selesai** | `05_Opportunities/P15-Roadmap-Migration.md` | — |
 | 4 | Restore backup terbukti | **Selesai** | `07_Evidence/P15-Restore-Test.md` | — |
@@ -17,8 +17,9 @@
 
 ## 2. Yang sudah lengkap
 
-- Lima Must berjalan dan diuji.
-- Staging dapat dibuka lewat HTTPS.
+- Lima Must berjalan dan diuji: 80 tes, 252 assertion per 1 Desember 2026.
+- Staging dapat dibuka lewat HTTPS; alamat dan hasil pemeriksaan terakhir ada di `07_Evidence/P15-Staging-Restart.md`.
+- Tema layar masuk Laravel dan Keycloak seragam, form Keycloak berbahasa Indonesia (PR #70).
 - Roadmap, work package, dan migration plan tersedia.
 - Backup dan restore terbukti dengan angka.
 - TCO tiga skenario.
