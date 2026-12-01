@@ -31,8 +31,8 @@ Aturan: tidak ada port forwarding di router, tidak ada DMZ, dan MySQL tidak pern
 
 | Nama | Fungsi | Sifat |
 |---|---|---|
-| `https://cakes-clicks-berlin-alan.trycloudflare.com` | aplikasi Laravel | sementara, berubah setiap `cloudflared` dijalankan ulang |
-| `https://because-corpus-davis-pack.trycloudflare.com` | Keycloak | sementara, harus cocok dengan `KEYCLOAK_SERVER_URL` dan issuer |
+| `https://sms-costumes-discrimination-sean.trycloudflare.com` | aplikasi Laravel | sementara, berubah setiap `cloudflared` dijalankan ulang; diperiksa 1 Desember 2026 |
+| `https://enhancing-judges-approximate-smallest.trycloudflare.com` | Keycloak | sementara, harus cocok dengan `KEYCLOAK_SERVER_URL` dan issuer; diperiksa 1 Desember 2026 |
 
 Karena nama berubah, setiap kali staging dinyalakan ulang tiga nilai harus diselaraskan: `APP_URL`, `KEYCLOAK_SERVER_URL`, dan redirect URI client di Keycloak. Prosedurnya ada di `07_Evidence/P14-Staging-Deploy.md`.
 

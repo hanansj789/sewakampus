@@ -14,8 +14,8 @@ flowchart TB
     end
 
     subgraph CF["Cloudflare edge"]
-        E1["Tunnel app<br/>cakes-...trycloudflare.com"]
-        E2["Tunnel identitas<br/>because-...trycloudflare.com"]
+        E1["Tunnel app<br/>sms-costumes-...trycloudflare.com"]
+        E2["Tunnel identitas<br/>enhancing-judges-...trycloudflare.com"]
     end
 
     subgraph Laptop["Laptop pengembangan (Windows)"]
