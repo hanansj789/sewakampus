@@ -8,10 +8,10 @@
 
 ## 1. Posisi sekarang (baseline)
 
-| Hal | Keadaan 27 November 2026 |
+| Hal | Keadaan 1 Desember 2026 |
 |---|---|
 | P13 | Selesai internal; Gate 1 sudah dinilai dosen 29 November 2026, warna tidak dicatat |
-| P14 | Lima Must berjalan, 76 tes lulus, staging lewat tunnel |
+| P14 | Lima Must berjalan, 80 tes lulus, staging lewat tunnel |
 | Data | 14 tabel di MySQL 8.0.43, backup dan restore terbukti |
 | Biaya | TCO 12 bulan: Rp5,81 juta (Biznet) sampai Rp7,91 juta (Hetzner) |
 | Gap | 20 butir, 9 di antaranya harus ditutup sebelum Gate 3 |
