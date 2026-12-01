@@ -23,11 +23,11 @@
 
 | Peran | Deliverable (TXT hlm. 24) | Bukti yang harus ada | Status sekarang |
 |---|---|---|---|
-| CEO / PO (+QA P14) | ADR tech stack bersama Programmer dan Network; Kartu Kejutan menjadi CR; uji 2 fitur pertama | ADR-001 disetujui CEO; satu CR baru dari Kartu Kejutan berisi analisis dampak dan keputusan; catatan uji dua fitur | **Sebagian** — ADR ada tanpa persetujuan, CR Kartu Kejutan belum ada, fitur belum ada sehingga belum bisa diuji |
-| Analyst / UI/UX | ≥15 test case black-box dari user story; cek UI implementasi vs prototipe | 15 kasus dengan hasil lulus/gagal; catatan selisih UI vs prototipe per layar | **Sebagian** — 15 kasus ada tetapi belum dijalankan; UI baru dicek pada halaman auth |
-| Database | Implementasi DB: PK, FK, unique, check, indeks, view laporan; pair dengan Programmer | Bukti uji DDL; daftar constraint; view laporan; catatan pair | **Ada** untuk DDL dan constraint; view laporan baru `v_item_rating`; pair belum tercatat |
-| Programmer | 2 fitur Must end-to-end (UI → logika → DB), merge lewat PR yang direview | Dua alur bisa didemokan dari database nyata; PR dengan reviewer | **Belum** — `routes/web.php` hanya auth dan dashboard |
-| Network / DevOps | Topologi final + IP plan; deployment diagram; checklist keamanan; deploy ke staging | Dokumen IP plan; diagram deployment final; checklist keamanan; URL staging | **Sebagian** — topologi dan security ada; IP plan, deployment final, dan staging belum |
+| CEO / PO (+QA P14) | ADR tech stack bersama Programmer dan Network; Kartu Kejutan menjadi CR; uji 2 fitur pertama | ADR-001 disetujui CEO; satu CR baru dari Kartu Kejutan berisi analisis dampak dan keputusan; catatan uji dua fitur | **Selesai, kecuali CR** — ADR disahkan 27 Nov 2026; uji dua fitur selesai (8 kasus); CR Kartu Kejutan ditunda atas SK-030 |
+| Analyst / UI/UX | ≥15 test case black-box dari user story; cek UI implementasi vs prototipe | 15 kasus dengan hasil lulus/gagal; catatan selisih UI vs prototipe per layar | **Selesai** — 15 kasus dijalankan (12 lulus, 3 terblokir); UI vs prototipe S-01 sampai S-05 |
+| Database | Implementasi DB: PK, FK, unique, check, indeks, view laporan; pair dengan Programmer | Bukti uji DDL; daftar constraint; view laporan; catatan pair | **Selesai** — 14 PK, 22 FK, 17 unique, 26 check, indeks `ix_*`, view `v_item_rating` dan `v_booking_status_summary`; pair tercatat SK-004 |
+| Programmer | 2 fitur Must end-to-end (UI → logika → DB), merge lewat PR yang direview | Dua alur bisa didemokan dari database nyata; PR dengan reviewer | **Selesai** — M1 sampai M4 end-to-end, PR #20, #22, #26, #28 direview |
+| Network / DevOps | Topologi final + IP plan; deployment diagram; checklist keamanan; deploy ke staging | Dokumen IP plan; diagram deployment final; checklist keamanan; URL staging | **Selesai** — IP plan, deployment final, checklist keamanan, staging 27 Nov dan 1 Des 2026 |
 
 ## 3. PR sebelum P15, per peran
 
@@ -43,11 +43,11 @@
 
 | # | Butir | Status |
 |---|---|---|
-| 1 | Demo langsung 2 fitur Must end-to-end dengan database nyata | Belum |
-| 2 | ADR tech stack tertulis dan disetujui CEO | ADR ada, persetujuan belum |
-| 3 | Topologi + deployment diagram final; versi awal ter-deploy ke staging | Belum |
-| 4 | CR dari Kartu Kejutan terdokumentasi dengan keputusan | Belum (baru muncul di kelas P14) |
-| 5 | Tidak ada anggota dengan nol kontribusi di repo atau artefak | Terpenuhi — 13 PR merged dari branch role berbeda, 88 commit |
+| 1 | Demo langsung 2 fitur Must end-to-end dengan database nyata | Siap — M1 dan M2, staging hidup |
+| 2 | ADR tech stack tertulis dan disetujui CEO | Selesai — disahkan 27 Nov 2026 |
+| 3 | Topologi + deployment diagram final; versi awal ter-deploy ke staging | Selesai — bukti 27 Nov dan 1 Des 2026 |
+| 4 | CR dari Kartu Kejutan terdokumentasi dengan keputusan | Ditunda atas keputusan pemilik (SK-030); butir tidak ditutup |
+| 5 | Tidak ada anggota dengan nol kontribusi di repo atau artefak | Terpenuhi — PR merged dari empat akun: Hanan, Fazha, Mahesa, Fharel |
 
 ## 5. DoD per peran
 
