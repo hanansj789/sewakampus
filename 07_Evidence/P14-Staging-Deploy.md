@@ -31,7 +31,7 @@ Nama ini sementara. Setiap `cloudflared` dijalankan ulang, nama berubah dan tiga
 Bukti gambar:
 
 - `07_Evidence/screenshots/P14-staging-dashboard-2026-11-27.png`
-- `07_Evidence/screenshots/P14-staging-katalog-2026-11-27.png`
+- `07_Evidence/screenshots/P14-staging-katalog-2026-11-27.png` — **catatan 1 Desember 2026:** tangkapan ini terekam saat CSS situs gagal termuat, sehingga tampil sebagai HTML tanpa gaya. Tidak dipakai sebagai bukti tampilan. Pengganti: `07_Evidence/screenshots/P14-staging-katalog-2026-12-01.png`.
 
 ## 3. Cacat yang ditemukan dan diperbaiki
 
