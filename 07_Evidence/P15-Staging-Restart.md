@@ -48,6 +48,7 @@ Bukti gambar:
 - `07_Evidence/screenshots/P15-staging-login-keycloak-390.png`
 - `07_Evidence/screenshots/P15-staging-login-keycloak-1440.png`
 - `07_Evidence/screenshots/P15-staging-dashboard-1440.png`
+- `07_Evidence/screenshots/P14-staging-katalog-2026-12-01.png` — katalog staging dengan CSS termuat, diambil ulang 1 Desember 2026 untuk mengganti tangkapan 27 November yang gagal memuat CSS.
 
 ## 4. Catatan jujur
 
