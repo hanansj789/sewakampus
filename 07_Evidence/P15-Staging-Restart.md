@@ -60,7 +60,22 @@ Bukti gambar:
 | Tunnel sementara | URL berubah setiap `cloudflared` dijalankan ulang. |
 | Keycloak mode dev | H2, bukan basis data produksi. |
 
-## 5. Cara menyalakan ulang
+## 5. Pembaruan 1 Desember 2026
+
+Mesin pengembangan menyala ulang, sehingga MySQL, Keycloak, Laravel, dan kedua tunnel mati. Stack dinyalakan lagi dan diperiksa ulang. Alamat di atas tidak berlaku lagi; alamat yang dipakai sekarang:
+
+| Layanan | URL |
+|---|---|
+| Aplikasi | `https://sms-costumes-discrimination-sean.trycloudflare.com` |
+| Keycloak | `https://enhancing-judges-approximate-smallest.trycloudflare.com` |
+
+Hasil pemeriksaan ulang: `/login` 200, HTTP 301 ke HTTPS, halaman tidak ada 404, tamu ke `/items` 302 ke `/login` https, cookie sesi `secure`/`httponly`/`samesite=lax`, form Keycloak berbahasa Indonesia tanpa overflow di 390 px, login `hanan` masuk `/student/dashboard`, dan keluar kembali ke `/login`. Tidak ada kode aplikasi yang berubah; yang berubah hanya nama tunnel dan isi `.env` di mesin pengembangan.
+
+Bukti gambar tambahan: `07_Evidence/screenshots/P15-staging-2026-12-01-login-keycloak-390.png`.
+
+Basis data Keycloak dipakai ulang (tidak diimpor ulang); hanya redirect URI client dan `post.logout.redirect.uris` yang diperbarui lewat Admin API.
+
+## 6. Cara menyalakan ulang
 
 Ikuti `07_Evidence/P14-Staging-Deploy.md` bagian 4, lalu tambahkan dua langkah yang terbukti perlu pada 30 November:
 
