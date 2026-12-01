@@ -14,7 +14,7 @@
 | K-M2 | Kalender ketersediaan | Fazha | Menunggu review |
 | K-TEST | Jalankan 15 test case dan cek UI | Fharel | Menunggu review |
 | K-STG | IP plan, deployment, staging | Mahesa | Menunggu review |
-| K-GATE2 | Paket Gate 2 | Hanan | Bersyarat |
+| K-GATE2 | Paket Gate 2 | Hanan | Bersyarat — 4 dari 5 butir siap; CR Kartu Kejutan dilewati (SK-030) |
 | K-M3 | Persetujuan sewa | Fazha | Menunggu review |
 | K-M4 | Foto kondisi serah terima | Fazha | Menunggu review |
 | K-M5 | Rating dan ulasan | Fazha | Menunggu review |
@@ -96,9 +96,9 @@
 - [x] Bukti demo dua fitur dari database nyata.
 - [x] Ringkasan Gate 2: apa yang bisa dan belum bisa didemokan.
 - [x] Naskah demo lima menit dan rencana cadangan.
-- [ ] Fharel menambah kontribusi (PR uji 15 kasus) sebelum gate.
+- [x] Fharel menambah kontribusi (PR uji 15 kasus) sebelum gate — PR #36, #51, #67, #70, #72 merged.
 
-**Status:** Bersyarat. Bukti: `07_Evidence/P14-Gate-2.md`, `06_Governance/P14-Demo-Script.md`, `06_Governance/P14-Kartu-Kejutan-Worksheet.md`.
+**Status:** Bersyarat. Bukti: `07_Evidence/P14-Gate-2.md`, `06_Governance/P14-Demo-Script.md`, `06_Governance/P14-Kartu-Kejutan-Worksheet.md`. Butir 4 (CR Kartu Kejutan) dilewati atas keputusan pemilik, dicatat sebagai SK-030; butir itu tidak diklaim selesai. Staging diperiksa ulang 1 Desember 2026 (`07_Evidence/P15-Staging-Restart.md`).
 
 ## K-M3 — Persetujuan sewa
 
