@@ -1,11 +1,11 @@
-**Status:** Ada. Rencana UAT siap dijalankan, 27 November 2026.
-**Catatan:** belum ada UAT yang dijalankan dan belum ada skor SUS. Dokumen ini hanya alat; hasil diisi setelah sesi.
+**Status:** Ada. Rencana UAT siap dijalankan, disusun 27 November 2026, diperbarui 1 Desember 2026.
+**Catatan:** belum ada UAT yang dijalankan dan belum ada skor SUS. Dokumen ini hanya alat; hasil diisi setelah sesi. Jadwal dan peserta masih menunggu konfirmasi (T-02).
 
 # P15 — Rencana dan Perangkat UAT SewaKampus
 
 **Pemilik:** Fharel Sapvela Dwipa (System Analyst & UI/UX)
 **Fasilitator:** Fharel. **Pencatat:** Hanan. **Operator teknis:** Fazha.
-**Lingkungan:** staging `https://cakes-clicks-berlin-alan.trycloudflare.com` (periksa ulang sebelum sesi).
+**Lingkungan:** staging `https://sms-costumes-discrimination-sean.trycloudflare.com` dengan Keycloak `https://enhancing-judges-approximate-smallest.trycloudflare.com`. Nama tunnel berganti setiap restart; periksa ulang dan selaraskan `.env` serta redirect URI sebelum sesi. Bukti pemeriksaan terakhir ada di `07_Evidence/P15-Staging-Restart.md`.
 **Berkas pendukung:** `07_Evidence/P15-SUS-Template.xlsx`.
 
 ## 1. Tujuan
