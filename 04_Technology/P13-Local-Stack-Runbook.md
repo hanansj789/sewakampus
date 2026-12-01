@@ -71,7 +71,7 @@ Bukti pemeriksaan: `07_Evidence/P14-Phase0-Env-Check.md`.
 | Login admin | login akun `ADMIN` | masuk `/admin/dashboard` |
 | Lintas role | admin buka `/student/dashboard` | `403` |
 | Logout | klik Keluar | kembali ke `/login` |
-| Test otomatis | `DB_PORT=3311 php artisan test` | `16 passed, 70 assertions` |
+| Test otomatis | `DB_PORT=3311 php artisan test` | `80 passed, 252 assertions` |
 
 ## 4. Tema login
 
@@ -104,7 +104,7 @@ Tema ada di `08_Source/keycloak/themes/sewakampus/`. Jika halaman login kembali 
 - Runbook ini untuk laptop pengembangan, bukan production.
 - Redis, MinIO, Nginx, Cloudflare, dan Docker Compose belum dijalankan pada scaffold ini.
 - Jangan menaruh kata sandi, client secret, atau token di runbook atau Git. `.env` diabaikan.
-- Angka 16 test/70 assertion adalah hasil 24 November 2026; perbarui jika suite berubah.
+- Angka 80 test/252 assertion adalah hasil 1 Desember 2026; perbarui jika suite berubah.
 
 ## 9. Backup dan restore
 
