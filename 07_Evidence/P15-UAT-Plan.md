@@ -6,7 +6,7 @@
 **Pemilik:** Fharel Sapvela Dwipa (System Analyst & UI/UX)
 **Fasilitator:** Fharel. **Pencatat:** Hanan. **Operator teknis:** Fazha.
 **Lingkungan:** staging `https://sms-costumes-discrimination-sean.trycloudflare.com` dengan Keycloak `https://enhancing-judges-approximate-smallest.trycloudflare.com`. Nama tunnel berganti setiap restart; periksa ulang dan selaraskan `.env` serta redirect URI sebelum sesi. Bukti pemeriksaan terakhir ada di `07_Evidence/P15-Staging-Restart.md`.
-**Berkas pendukung:** `07_Evidence/P15-SUS-Template.xlsx`.
+**Berkas pendukung:** `07_Evidence/P15-SUS-Template.xlsx`, `07_Evidence/P15-UAT-Mitra-Kit.md` (pesan penawaran, surat konfirmasi, izin rekaman, daftar hadir).
 
 ## 1. Tujuan
 
