@@ -20,13 +20,13 @@
 
 | Hal | Nilai |
 |---|---|
-| Aplikasi | `https://cakes-clicks-berlin-alan.trycloudflare.com` |
-| Keycloak | `https://because-corpus-davis-pack.trycloudflare.com` |
+| Aplikasi | `https://sms-costumes-discrimination-sean.trycloudflare.com` |
+| Keycloak | `https://enhancing-judges-approximate-smallest.trycloudflare.com` |
 | Akun penyewa | `hanan` / `RahasiaKampus123!` |
 | Akun pemilik | `mahesa` / `RahasiaKampus123!` |
 | Akun admin | `admin` / `RahasiaKampus123!` |
 
-Nama tunnel berubah setiap restart. Periksa sebelum tampil.
+Nama tunnel berubah setiap restart. Periksa sebelum tampil; alamat terakhir dan hasil pemeriksaannya ada di `07_Evidence/P15-Staging-Restart.md`.
 
 ## 3. Alur lima menit
 

@@ -1,4 +1,4 @@
-**Status:** Draf — ditulis lebih awal dari jadwal P14-01, menunggu pengesahan CEO.
+**Status:** Disahkan CEO 27 November 2026. Rincian persetujuan ada di bagian Status.
 
 # ADR-001 — Tech Stack dan Basis Data
 
