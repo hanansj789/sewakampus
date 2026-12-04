@@ -105,4 +105,4 @@ Diperiksa pukul 19.37 WIB: MySQL port 3311, Keycloak port 8080, Laravel port 800
 
 Stack dinyalakan ulang: MySQL 3311, Keycloak 8080, Laravel 8000, dan dua tunnel baru. `/login` 200, HTTP 301 ke HTTPS, tamu `/items` 302 ke `/login`, cookie `secure`/`httponly`/`samesite=lax`, halaman Keycloak bertema SewaKampus `lang="id"`.
 
-Login lewat tunnel **belum bisa**: Keycloak menjawab HTTP 400 `Invalid parameter: redirect_uri` karena client `sewakampus-local` masih memuat URI 2 Desember. Rincian dan perbandingan lokal ada di `07_Evidence/P15-Staging-Check-2026-12-05.md`. Basis data Keycloak tidak dibangun ulang.
+Login lewat tunnel sempat gagal HTTP 400 `Invalid parameter: redirect_uri` karena client `sewakampus-local` masih memuat URI 2 Desember. **Diperbaiki 5 Desember 2026 pukul 00.32**: H2 lama dicadangkan, realm diimpor ulang dari `realm-sewakampus.json`, admin baru dibuat, lalu redirect URI dan post-logout tunnel baru didaftarkan lewat Admin API. Login `hanan`, `admin`, lintas role 403, katalog 12 barang, dan keluar ke `/login` berhasil. Rincian di `07_Evidence/P15-Staging-Check-2026-12-05.md`.
