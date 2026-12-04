@@ -1,11 +1,11 @@
-**Status:** Ada. Rencana UAT siap dijalankan, disusun 27 November 2026, diperbarui 1 Desember 2026.
-**Catatan:** belum ada UAT yang dijalankan dan belum ada skor SUS. Dokumen ini hanya alat; hasil diisi setelah sesi. Jadwal dan peserta masih menunggu konfirmasi (T-02).
+**Status:** Ada. Rencana UAT siap dijalankan, disusun 27 November 2026, diperbarui 4 Desember 2026.
+**Catatan:** UAT belum dijalankan dan belum ada skor SUS. Dijadwalkan Minggu, 6 Desember 2026, 19.00–20.30 WIB lewat Discord bersama tiga mahasiswa di luar tim; konfirmasi tertulis dan izin rekaman masih menunggu. Jadwal dan pembagian tugas ada di `P15-UAT-PELAKSANAAN.md`.
 
 # P15 — Rencana dan Perangkat UAT SewaKampus
 
 **Pemilik:** Fharel Sapvela Dwipa (System Analyst & UI/UX)
 **Fasilitator:** Fharel. **Pencatat:** Hanan. **Operator teknis:** Fazha.
-**Lingkungan:** staging `https://sms-costumes-discrimination-sean.trycloudflare.com` dengan Keycloak `https://enhancing-judges-approximate-smallest.trycloudflare.com`. Nama tunnel berganti setiap restart; periksa ulang dan selaraskan `.env` serta redirect URI sebelum sesi. Bukti pemeriksaan terakhir ada di `07_Evidence/P15-Staging-Restart.md`.
+**Lingkungan:** staging harus dinyalakan ulang sebelum sesi. URL tunnel 27 November dan 2 Desember sudah mati dan tidak boleh dipakai; nama berubah setiap restart. Periksa ulang lalu selaraskan `.env`, redirect URI, dan post-logout. Bukti pemeriksaan terakhir ada di `07_Evidence/P15-Staging-Restart.md`.
 **Berkas pendukung:** `07_Evidence/P15-SUS-Template.xlsx`, `07_Evidence/P15-UAT-Mitra-Kit.md` (pesan penawaran, surat konfirmasi, izin rekaman, daftar hadir).
 
 ## 1. Tujuan
@@ -41,6 +41,8 @@ Tugas dibacakan apa adanya. Fasilitator tidak menunjukkan tombol atau langkah.
 | U9 | P1, P2 | Catat dan konfirmasi pengembalian dengan foto | Status menjadi dikembalikan |
 | U10 | P2 | Selesaikan transaksi | Status selesai, deposit simulasi dikembalikan |
 | U11 | P1, P3 | Beri rating dan ulasan setelah transaksi selesai | Rating tampil di halaman barang |
+
+Jumlah tugas per peserta, agar penyebut laporan benar: **P1 6, P2 7, P3 3**. Tugas U7 dan U9 dikerjakan bersama P1 dan P2, sehingga keduanya dihitung untuk kedua peserta. Tidak ada peserta yang mengerjakan kesebelas tugas.
 
 ## 4. Skenario negatif yang diamati
 
@@ -114,7 +116,7 @@ Diisi setelah sesi, bukan sebelumnya:
 |---|---|
 | Tanggal dan tempat | |
 | Peserta | P1, P2, P3 beserta profil singkat |
-| Keberhasilan tugas | x dari 11 per peserta |
+| Keberhasilan tugas | x dari jumlah tugas yang diberikan: P1 6 (U1, U4, U5, U7, U9, U11), P2 7 (U2, U3, U6, U7, U8, U9, U10), P3 3 (U1, U4, U11) |
 | Rata-rata waktu | per tugas |
 | Kesalahan terbanyak | |
 | Kutipan penting | |

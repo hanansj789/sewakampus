@@ -98,3 +98,17 @@ Handoff UI/kode §1–3 mengarahkan perubahan pada UI dan kode lima alur yang su
 Pemilik proyek menyatakan pada 29 November 2026 bahwa dosen sudah menilai Gate 1. Keputusan: perapian UI dan refaktor kode lima alur yang sudah ada diizinkan, tanpa menambah fitur. Warna atau status penilaian tidak disampaikan, sehingga tidak dicatat dan tidak disimpulkan di repo.
 
 Dicatat sebagai SK-029. Konflik ditutup; perubahan aplikasi boleh dimulai.
+
+## 4 Desember 2026 — konflik P15 yang dicatat, sebagian belum diputuskan
+
+Pemeriksaan session P15 pada 4 Desember 2026 menemukan lima hal yang tidak boleh diselesaikan diam-diam.
+
+| # | Konflik | Sumber A | Sumber B | Keadaan | Tindakan |
+|---|---|---|---|---|---|
+| 1 | Letak dokumen status | `P15-HANDOFF.md` §1 menyebut repo `ARCHITECTURE_REPOSITORY` | `DECISIONS.md`, `P13-STATUS.md`, dan matriks berada di repo luar `PROYEK/SEWAKAMPUS` | Repo luar punya remote `hanansj789/sewakampus-workspace` yang **tidak ada (404)**, hanya branch `main`, 162 file belum di-commit, commit terakhir 25 November 2026 | Diperbarui di tempat dan di-commit ke branch lokal `docs/p15-status-4dec`; **tidak di-push** karena remote tidak ada. Perlu keputusan pemilik apakah repo luar dipertahankan |
+| 2 | Arti "lima butir Gate 3" | `P15-Gate-3.md` butir 5 = "pitch dan peer review" | TXT hlm. 34: lima DoD berakhir di "dry-run pitch 7 menit", peer review blok proses terpisah | Jumlah butir tetap lima; peer review tetap wajib | Nuansa dicatat di `P15-Gate-3.md` §3. Tidak mengubah jumlah butir |
+| 3 | Penyebut keberhasilan tugas | `P15-UAT-Plan.md` §9 lama: "x dari 11 per peserta" | Tugas nyata: P1 6, P2 7, P3 3 | Tidak ada peserta mengerjakan 11 tugas | Diperbaiki menjadi penyebut per peserta; lihat `P15-UAT-Plan.md` §3 dan §9 |
+| 4 | Status PR14-01 | Matriks: **Selesai**, bukti tiga proksi internal | `P15-UAT-PELAKSANAAN.md`: peserta eksternal, jadwal 6 Des, konfirmasi tertulis belum | Status dan bukti tidak lagi cocok | Pemilik memutuskan 4 Des 2026: **tetap Selesai**; teks bukti diperbaiki agar menyebut peserta dan jadwal yang berlaku, dengan catatan konfirmasi tertulis masih menunggu |
+| 5 | Status P15-03/P15-04 | Matriks: "Ada, menunggu review" | Bukti dokumen lengkap sejak 1 Desember 2026 | Belum ada review internal yang tercatat | Ditulis "Ada, bukti lengkap; review internal belum dicatat". Tidak dinaikkan ke Selesai tanpa review yang benar-benar terjadi |
+
+Konflik 1 belum diputuskan pemilik dan tidak diselesaikan di sini. Konflik 4 diputuskan pemilik pada 4 Desember 2026 dan dicatat apa adanya.

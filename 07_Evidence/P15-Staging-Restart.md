@@ -1,4 +1,4 @@
-**Status:** Ada. Bukti staging menyala ulang, 30 November 2026.
+**Status:** Ada. Bukti staging menyala ulang, 30 November 2026; diperbarui 1 Desember 2026 dan dicatat ulang 4 Desember 2026.
 
 # P15 — Staging Menyala Ulang dengan Tema Baru
 
@@ -82,3 +82,21 @@ Ikuti `07_Evidence/P14-Staging-Deploy.md` bagian 4, lalu tambahkan dua langkah y
 
 1. Salin tema ke `<KEYCLOAK_HOME>/themes/sewakampus` sebelum Keycloak dijalankan.
 2. Daftarkan redirect URI tunnel baru dan `post.logout.redirect.uris` ke client `sewakampus-local` lewat Admin API.
+
+## 7. Pemeriksaan 2 Desember 2026
+
+Pemeriksaan 2 Desember 2026 **dicatat di `SEWAKAMPUS/P13-STATUS.md`**, bukan di dokumen ini. Sampai 4 Desember 2026 **belum ada bukti terpisah** berupa screenshot 2 Desember di `07_Evidence/screenshots/`.
+
+Yang bisa dibuka dan bukan screenshot:
+
+| Bukti | Lokasi | Isi | Batas |
+|---|---|---|---|
+| Log tunnel aplikasi | `C:/Users/ASUS/tools/app-tunnel-7.log` (di luar repo) | URL `https://conclusion-ins-manager-actor.trycloudflare.com`, galat DNS resolver 2 Desember | Membuktikan tunnel pernah memakai URL itu, bukan delapan pemeriksaan |
+| Log tunnel Keycloak | `C:/Users/ASUS/tools/kc-tunnel-7.log` | URL `https://pitch-offers-connectivity-intention.trycloudflare.com` | Sama |
+| Log Laravel | `C:/Users/ASUS/tools/laravel-run-4.log` | permintaan `/health` dan `/login` pada 2 Desember 2026 | Membuktikan aplikasi melayani permintaan, bukan cookie atau role |
+
+Status 2 Desember karena itu ditulis: **dicatat di `P13-STATUS`, belum ada bukti terpisah**. Jangan menyalin klaim delapan pemeriksaan sebagai bukti file bila tidak ada.
+
+## 8. Keadaan 4 Desember 2026
+
+Diperiksa pukul 19.37 WIB: MySQL port 3311, Keycloak port 8080, Laravel port 8000, dan kedua tunnel **mati**; tidak ada proses `cloudflared`. Kedua URL 2 Desember menjawab HTTP 000. Biner untuk menyalakan ulang tetap ada (`mysql-8.0.43-winx64`, `keycloak-26.4.0`, `cloudflared.exe`). Tidak ada layanan yang dinyalakan ulang pada pemeriksaan ini.

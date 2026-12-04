@@ -78,3 +78,13 @@ Status **Selesai** berarti artefak lengkap, sudah direview silang internal (SK-0
 - Arah desain mewah-minimalis (gading–perunggu, Playfair Display) mengacu ke Inspirato, Turo, dan Hygglo. Foto Wikimedia Commons dipakai dengan kredit.
 - `CODEOWNERS` tidak diwajibkan (SK-021). Remote publik dan lima branch role sudah ada; collaborator sudah masuk, branch protection belum aktif.
 - PR14-01 dan PR14-08 ditutup internal pada 24 November 2026. Gate 1 tetap belum dinilai dosen.
+
+## Pembaruan 4 Desember 2026
+
+Papan ini tidak diubah kartunya. Yang ditambahkan hanya keadaan P15 agar tidak basi.
+
+- Pekerjaan P15 sekarang berpusat pada UAT (dijadwalkan 6 Desember 2026, 19.00–20.30 WIB, Discord) dan dry-run pitch.
+- Per 4 Desember 2026: UAT belum terjadi; belum ada skor SUS; pitch belum dilatih; peer review belum terjadi.
+- Staging, MySQL, Keycloak, dan Laravel mati sejak 3 Desember 2026. Tidak dinyalakan ulang pada pemeriksaan 4 Desember.
+- `php artisan test` tidak dijalankan ulang 4 Desember karena database mati. Angka terakhir tetap 80 tes / 252 assertion per 1 Desember 2026.
+- Bukti P15 yang diperbarui: `07_Evidence/P15-Gate-3.md`, `P15-UAT-Plan.md`, `P15-Staging-Restart.md`, `P14-PR15-Conformance.md`, `P15-Peer-Review-Template.md`, `09_Pitch/P15-Dry-Run-Pitch.md`.
