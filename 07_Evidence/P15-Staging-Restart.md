@@ -100,3 +100,9 @@ Status 2 Desember karena itu ditulis: **dicatat di `P13-STATUS`, belum ada bukti
 ## 8. Keadaan 4 Desember 2026
 
 Diperiksa pukul 19.37 WIB: MySQL port 3311, Keycloak port 8080, Laravel port 8000, dan kedua tunnel **mati**; tidak ada proses `cloudflared`. Kedua URL 2 Desember menjawab HTTP 000. Biner untuk menyalakan ulang tetap ada (`mysql-8.0.43-winx64`, `keycloak-26.4.0`, `cloudflared.exe`). Tidak ada layanan yang dinyalakan ulang pada pemeriksaan ini.
+
+## 9. Keadaan 5 Desember 2026
+
+Stack dinyalakan ulang: MySQL 3311, Keycloak 8080, Laravel 8000, dan dua tunnel baru. `/login` 200, HTTP 301 ke HTTPS, tamu `/items` 302 ke `/login`, cookie `secure`/`httponly`/`samesite=lax`, halaman Keycloak bertema SewaKampus `lang="id"`.
+
+Login lewat tunnel **belum bisa**: Keycloak menjawab HTTP 400 `Invalid parameter: redirect_uri` karena client `sewakampus-local` masih memuat URI 2 Desember. Rincian dan perbandingan lokal ada di `07_Evidence/P15-Staging-Check-2026-12-05.md`. Basis data Keycloak tidak dibangun ulang.
