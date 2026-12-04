@@ -1,4 +1,4 @@
-**Status:** Ada. Kesesuaian P14 dan PR sebelum P15, disusun 27 November 2026, diperbarui 1 Desember 2026.
+**Status:** Ada. Kesesuaian P14 dan PR sebelum P15, disusun 27 November 2026, diperbarui 4 Desember 2026.
 **Dasar:** `Skenario_Project ASP R001.txt` hlm. 24 dan 27.
 
 # P14 dan PR sebelum P15 — Kesesuaian
@@ -29,7 +29,7 @@ Lima butir ringkas sesuai tabel:
 
 | # | Butir | Status | Bukti |
 |---|---|---|---|
-| 1 | Gap analysis **dan** jadwal UAT terkonfirmasi | **Setengah** | Gap analysis selesai; jadwal UAT belum |
+| 1 | Gap analysis **dan** jadwal UAT terkonfirmasi | **Setengah** | Gap analysis selesai; jadwal ditetapkan 6 Des 2026 tetapi konfirmasi tertulis peserta belum ada |
 | 2 | Skenario UAT + SUS 10 butir | **Selesai** | `P15-UAT-Plan.md`, `P15-SUS-Template.xlsx` (11 tugas, 10 pernyataan) |
 | 3 | Transaksi proses kritis + backup dicoba | **Selesai** | `003_procedures.sql`, `P15-DB-Procedures.md`, `P15-Restore-Test.md` |
 | 4 | Must #3 dan #4 + TCO 12 bulan | **Selesai** | `P14-M3-Run.md`, `P14-M4-Run.md`, `P15-TCO.md` |
@@ -40,7 +40,7 @@ Rincian per peran:
 | Peran | Tuntutan | Status | Bukti | Yang kurang |
 |---|---|---|---|---|
 | CEO | Gap analysis per domain | **Selesai** | `05_Opportunities/P15-Gap-Analysis.md` (4 domain, 20 butir) | — |
-| CEO | Jadwal UAT P15 terkonfirmasi | **Belum** | belum ada konfirmasi mitra atau tanggal | Tanggal dan peserta |
+| CEO | Jadwal UAT P15 terkonfirmasi | **Sebagian** | jadwal 6 Des 2026, 19.00 WIB lewat Discord; tiga peserta ditetapkan lisan | Konfirmasi tertulis dan izin rekaman |
 | Analyst | Skenario UAT + SUS 10 butir | **Selesai** | `07_Evidence/P15-UAT-Plan.md`, `P15-SUS-Template.xlsx` | — |
 | Database | Transaksi/stored procedure proses kritis | **Selesai** | `003_procedures.sql`, `P15-DB-Procedures.md` | Prosedur belum dipanggil aplikasi |
 | Database | Skrip backup | **Selesai** | `database/backup/backup.sh`, `P15-Restore-Test.md` | Backup belum terjadwal dan belum offsite |

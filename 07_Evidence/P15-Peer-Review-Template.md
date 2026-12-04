@@ -1,4 +1,5 @@
-**Status:** Ada. Lembar peer review, 27 November 2026.
+**Status:** Ada. Lembar peer review, 27 November 2026. **Belum pernah diisi** karena peer review belum terjadi; kelompok penilai dan tanggal belum diketahui.
+**Aturan:** jangan mengisi identitas, kekuatan, risiko, atau masukan sebelum sesi kelas benar-benar berlangsung. Isi hanya dari kelompok yang nyata.
 
 # Lembar Peer Review — Gate 3
 

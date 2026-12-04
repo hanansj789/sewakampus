@@ -1,4 +1,4 @@
-**Status:** Ada. Naskah dry-run, 27 November 2026. Belum dilatih dan belum dinilai.
+**Status:** Ada. Naskah dry-run, 27 November 2026; diperbarui 4 Desember 2026. **Belum dilatih** (0 dari 2 latihan) dan belum dinilai.
 
 # P15 — Dry-Run Pitch 7 Menit
 
@@ -89,4 +89,17 @@ Jangan menambah langkah di luar rencana. Bila satu langkah gagal, lanjut ke lang
 
 ## 5. Peer review
 
-Format kelas: satu kekuatan, satu risiko, satu masukan perbaikan. Lembar ada di `07_Evidence/P15-Peer-Review-Template.md`. Hasil peer review wajib ditindaklanjuti sebelum P16.
+Format kelas: satu kekuatan, satu risiko, satu masukan perbaikan. Lembar ada di `07_Evidence/P15-Peer-Review-Template.md`. Hasil peer review wajib ditindaklanjuti sebelum P16. Lembar itu **masih kosong** karena peer review belum terjadi dan kelompok penilai belum diketahui.
+
+## 6. Log latihan
+
+Jangan mengisi tabel ini sebelum latihan benar-benar dilakukan. Satu baris = satu latihan utuh dengan pengatur waktu.
+
+| Latihan | Tanggal | Pembawa | Durasi total | Bagian yang melewati | Catatan |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+
+Hitungan di atas kertas dari tabel §1: 6 × 0:45 = 4:30, ditambah 1:00 + 0:45 + 0:30 + 0:15 = **7:00**. Itu perkiraan naskah, bukan durasi lisan. Pemotongan hanya boleh dilakukan setelah ada durasi nyata; sampai itu terjadi, tidak ada bagian yang dipangkas atas dasar tebakan.
+
+Slide 8 tetap kosong sampai UAT 6 Desember 2026 menghasilkan data nyata. Jangan mengisi jumlah peserta, keberhasilan tugas, atau skor SUS sebelum sesi.
