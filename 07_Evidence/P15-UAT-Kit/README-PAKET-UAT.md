@@ -16,6 +16,19 @@
 
 Form: `https://docs.google.com/forms/d/e/1FAIpQLSe6OW7vxnkse_gSdG5OEUYVTZAmCsuY2cWFK8ymwV7rCSVULg/viewform`
 
+**Folder Google Drive (form + 3 panduan, satu tempat):**
+`https://drive.google.com/drive/folders/13hedcjAFml28bpDyyu8WuFXXiZ0is7C2`
+
+**Versi Google Docs (bagikan sesuai peran, bukan folder):**
+
+| Peran | Tautan |
+|---|---|
+| P1 | `https://docs.google.com/document/d/1sb7QLjmUZNt1SH_EJWCjrMZN-KY-ab72UrsQHV5NdP4/edit` |
+| P2 | `https://docs.google.com/document/d/1veEa7t7Dkl4uRt_IqrHXr-fdX47u067dW6LF6eeNJjE/edit` |
+| P3 | `https://docs.google.com/document/d/1QOerUzyoR8EGstii4RKlMwdEknxCYkSr_4OHRuL6-zI/edit` |
+
+Akses: siapa pun yang punya tautan dapat melihat. Teks pesan kirim ada di `PESAN-KIRIM.md`.
+
 ## 2. Tautan aplikasi
 
 `https://standards-lists-gardens-simultaneously.trycloudflare.com`
