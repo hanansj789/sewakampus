@@ -23,15 +23,15 @@ Form: `https://docs.google.com/forms/d/e/1FAIpQLSe6OW7vxnkse_gSdG5OEUYVTZAmCsuY2
 
 | Peran | Tautan |
 |---|---|
-| P1 | `https://docs.google.com/document/d/1sb7QLjmUZNt1SH_EJWCjrMZN-KY-ab72UrsQHV5NdP4/edit` |
-| P2 | `https://docs.google.com/document/d/1veEa7t7Dkl4uRt_IqrHXr-fdX47u067dW6LF6eeNJjE/edit` |
-| P3 | `https://docs.google.com/document/d/1QOerUzyoR8EGstii4RKlMwdEknxCYkSr_4OHRuL6-zI/edit` |
+| P1 | `https://docs.google.com/document/d/19Gj22edqk5FABJwPLoJ0b52NYsbQpvS12lbnI18l2Jc/edit` |
+| P2 | `https://docs.google.com/document/d/1wp5QYW3ni27ZRFiiwSNta-74T1GTb00mdNglqHW5A9Y/edit` |
+| P3 | `https://docs.google.com/document/d/1eolNdYLj8mJtJJeG-LygIhW8UPLjaqtuFUkE2_Ks8aI/edit` |
 
 Akses: siapa pun yang punya tautan dapat melihat. Teks pesan kirim ada di `PESAN-KIRIM.md`.
 
 ## 2. Tautan aplikasi
 
-`https://standards-lists-gardens-simultaneously.trycloudflare.com`
+`https://markets-gently-license-institutional.trycloudflare.com`
 
 Tautan ini **sementara**. Nama tunnel berubah setiap `cloudflared` dijalankan ulang. Kalau berubah, perbarui `.env`, redirect URI client, lalu kirim ulang tautan ke peserta. Jangan menyalin tautan ini ke dokumen panduan; panduan memakai kalimat "tautan dikirim panitia".
 
