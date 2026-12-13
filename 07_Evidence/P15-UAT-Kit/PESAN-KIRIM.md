@@ -12,10 +12,10 @@ Halo [Nama], saya [pengirim] dari Kelompok 1 SewaKampus, mata kuliah Arsitektur 
 Kami sedang UAT dan butuh bantuanmu sekitar 25 menit. Tidak perlu tatap muka, tidak perlu rekam layar, dan bisa dikerjakan kapan saja sebelum Minggu, 14 Desember 2026 pukul 20.00 WIB.
 
 1. Baca panduanmu di sini (Google Docs):
-   https://docs.google.com/document/d/1sb7QLjmUZNt1SH_EJWCjrMZN-KY-ab72UrsQHV5NdP4/edit
+   https://docs.google.com/document/d/19Gj22edqk5FABJwPLoJ0b52NYsbQpvS12lbnI18l2Jc/edit
 
 2. Buka aplikasinya:
-   https://standards-lists-gardens-simultaneously.trycloudflare.com
+   https://markets-gently-license-institutional.trycloudflare.com
 
 3. Masuk dengan NIM kamu sendiri sebagai nama pengguna, kata sandi: Sewa2026!
 
@@ -33,12 +33,12 @@ Halo [Nama], saya [pengirim] dari Kelompok 1 SewaKampus, mata kuliah Arsitektur 
 Kami sedang UAT dan butuh bantuanmu sekitar 30 menit. Tidak perlu tatap muka, tidak perlu rekam layar, dan bisa dikerjakan kapan saja sebelum Minggu, 14 Desember 2026 pukul 20.00 WIB.
 
 1. Baca panduanmu di sini (Google Docs):
-   https://docs.google.com/document/d/1veEa7t7Dkl4uRt_IqrHXr-fdX47u067dW6LF6eeNJjE/edit
+   https://docs.google.com/document/d/1wp5QYW3ni27ZRFiiwSNta-74T1GTb00mdNglqHW5A9Y/edit
 
 2. Siapkan satu foto barang yang akan kamu tawarkan, dan gunakan laptop saat mencoba.
 
 3. Buka aplikasinya:
-   https://standards-lists-gardens-simultaneously.trycloudflare.com
+   https://markets-gently-license-institutional.trycloudflare.com
 
 4. Masuk dengan NIM kamu sendiri sebagai nama pengguna, kata sandi: Sewa2026!
 
@@ -56,10 +56,10 @@ Halo [Nama], saya [pengirim] dari Kelompok 1 SewaKampus, mata kuliah Arsitektur 
 Kami sedang UAT dan butuh bantuanmu sekitar 15 menit. Tidak perlu tatap muka, tidak perlu rekam layar, dan bisa dikerjakan kapan saja sebelum Minggu, 14 Desember 2026 pukul 20.00 WIB.
 
 1. Baca panduanmu di sini (Google Docs):
-   https://docs.google.com/document/d/1QOerUzyoR8EGstii4RKlMwdEknxCYkSr_4OHRuL6-zI/edit
+   https://docs.google.com/document/d/1eolNdYLj8mJtJJeG-LygIhW8UPLjaqtuFUkE2_Ks8aI/edit
 
 2. Buka aplikasinya:
-   https://standards-lists-gardens-simultaneously.trycloudflare.com
+   https://markets-gently-license-institutional.trycloudflare.com
 
 3. Masuk dengan NIM kamu sendiri sebagai nama pengguna, kata sandi: Sewa2026!
 
