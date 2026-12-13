@@ -16,7 +16,7 @@
 | 5 | Arsitektur aplikasi | Fazha | 0:45 | Lima Must, kontrak API, peran |
 | 6 | Teknologi dan keamanan | Mahesa | 0:45 | Staging tunnel, HTTPS, cookie, batas single node |
 | 7 | Demo live | Fazha | 1:00 | Dua sampai tiga alur dari database nyata |
-| 8 | UAT dan SUS | Fharel | 0:45 | Hasil nyata; **kosong sampai UAT dijalankan** |
+| 8 | UAT dan SUS | Fharel | 0:45 | Hasil nyata 13 Des: 3 peserta, SUS 75,83, tiga temuan |
 | 9 | Roadmap dan biaya | Hanan | 0:30 | WP1–WP7, TCO tiga skenario |
 | 10 | Governance dan penutup | Hanan | 0:15 | CR, ADR, apa yang belum |
 
@@ -59,7 +59,9 @@ Jangan menambah langkah di luar rencana. Bila satu langkah gagal, lanjut ke lang
 
 ### Slide 8 — UAT (0:45)
 
-**Diisi setelah sesi UAT.** Yang wajib ada: jumlah peserta, tingkat keberhasilan tugas, skor SUS, tiga temuan utama, dan tindak lanjut. Jangan menulis skor sebelum sesi terjadi.
+"Kami menguji dengan tiga mahasiswa di luar tim secara asinkron, tanpa tatap muka dan tanpa rekaman. Ketiganya bisa masuk dan menyelesaikan tugas dasarnya. Skor SUS: 72,5, 65, dan 90; rata-rata 75,8. Tiga temuan utama: urutan serah terima dua pihak tidak dijelaskan, alasan penolakan tidak tampil ke penyewa, dan rincian sewa versus deposit tercampur. Tindak lanjut: perbaikan petunjuk dan copy; dua usulan perubahan tampilan dicatat untuk P16. Batasnya kami sebut: sampel kecil dan pengisian tidak diawasi."
+
+Angka yang boleh disebut: 3 peserta, SUS 72,5 / 65 / 90, rata-rata 75,83. Jangan membulatkan menjadi "semua puas" atau mengklaim validasi independen.
 
 ### Slide 9 — Roadmap dan biaya (0:30)
 
