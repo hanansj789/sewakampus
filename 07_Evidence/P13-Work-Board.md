@@ -88,3 +88,12 @@ Papan ini tidak diubah kartunya. Yang ditambahkan hanya keadaan P15 agar tidak b
 - Staging, MySQL, Keycloak, dan Laravel mati sejak 3 Desember 2026. Tidak dinyalakan ulang pada pemeriksaan 4 Desember.
 - `php artisan test` tidak dijalankan ulang 4 Desember karena database mati. Angka terakhir tetap 80 tes / 252 assertion per 1 Desember 2026.
 - Bukti P15 yang diperbarui: `07_Evidence/P15-Gate-3.md`, `P15-UAT-Plan.md`, `P15-Staging-Restart.md`, `P14-PR15-Conformance.md`, `P15-Peer-Review-Template.md`, `09_Pitch/P15-Dry-Run-Pitch.md`.
+
+## Pembaruan 13 Desember 2026 — hasil UAT
+
+- UAT asinkron berjalan: 3 peserta (P1, P2, P3), 3 respons final. Laporan dan skor ada di `07_Evidence/P15-UAT-SUS.md`.
+- Skor SUS: P1 72,5; P2 65; P3 90; rata-rata 75,83.
+- Temuan utama: urutan serah terima dua pihak tidak dijelaskan, alasan penolakan tidak tampil, rincian sewa/deposit tercampur, kalender tidak bisa diklik.
+- Verifikasi database: satu transaksi selesai dengan OUT/RETURN dan rating; satu transaksi berhenti di `HANDED_OVER` karena penyewa tidak mengonfirmasi pengembalian.
+- Gate 3 butir 2 berubah dari "belum" menjadi "ada, laporan + skor; belum dinilai dosen". Butir 5 tetap menunggu latihan pitch dan peer review.
+- Spreadsheet respons: `https://docs.google.com/spreadsheets/d/1BK3uzUD_kKbl1Tjs_Vqjtp27XtEZ3g2igzQizRdztwY/edit`.
