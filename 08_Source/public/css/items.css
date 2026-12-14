@@ -524,7 +524,8 @@ h2 { font-size: 1.375rem; }
 
 .status-pending { background: var(--color-warning-muted); border-color: var(--color-warning-border); }
 .status-approved { background: var(--color-success-muted); border-color: var(--color-success-border); }
-.status-rejected { background: var(--color-error-muted); border-color: var(--color-error-border); }
+.status-rejected,
+.status-disputed { background: var(--color-error-muted); border-color: var(--color-error-border); }
 .status-cancelled { background: var(--color-neutral); border-color: var(--color-neutral-border); }
 
 .booking-panel {
@@ -710,7 +711,8 @@ h2 { font-size: 1.375rem; }
     border-color: var(--color-success-border);
 }
 
-.status-rejected {
+.status-rejected,
+.status-disputed {
     background: var(--color-error-muted);
     border-color: var(--color-error-border);
 }

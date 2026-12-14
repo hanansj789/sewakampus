@@ -149,11 +149,6 @@ button:focus-visible {
     line-height: 1.15;
 }
 
-.auth-entry .privacy-note {
-    border-block-start: 1px solid var(--color-border);
-    padding-block-start: var(--space-4);
-}
-
 h1 {
     margin: 0;
     font-family: "Playfair Display", Georgia, serif;
@@ -259,13 +254,6 @@ h1 {
 .danger-action:disabled {
     cursor: not-allowed;
     opacity: 0.55;
-}
-
-.privacy-note,
-.role-line {
-    margin: var(--space-5) 0 0;
-    color: var(--color-muted);
-    font-size: 0.875rem;
 }
 
 .message {
@@ -431,19 +419,6 @@ h1 {
 .auth-submit {
     width: 100%;
     margin-block-start: var(--space-2);
-}
-
-.auth-card .privacy-note {
-    margin: 0;
-    border-block-start: 1px solid var(--color-border);
-    padding-block-start: var(--space-3);
-    font-size: 0.8rem;
-}
-
-.auth-card-foot {
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 0.8rem;
 }
 
 @media (max-width: 900px) {
