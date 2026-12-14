@@ -10,25 +10,27 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Lewati ke konten</a>
-    <header class="site-header site-header-actions">
-        <a class="wordmark" href="{{ route('dashboard') }}">SewaKampus</a>
+    <div class="site-header-shell">
+        <header class="site-header site-header-actions">
+            <a class="wordmark" href="{{ route('dashboard') }}">SewaKampus</a>
 
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
-            Menu
-        </button>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+                Menu
+            </button>
 
-        <nav id="primary-nav" class="header-nav" aria-label="Navigasi utama" data-nav>
-            <a href="{{ route('items.index') }}" @class(['is-current' => request()->routeIs('items.index') && ! request()->boolean('mine')]) @if (request()->routeIs('items.index') && ! request()->boolean('mine')) aria-current="page" @endif>Katalog</a>
-            <a href="{{ route('items.index', ['mine' => 1]) }}" @class(['is-current' => request()->boolean('mine')]) @if (request()->boolean('mine')) aria-current="page" @endif>Barang saya</a>
-            <a href="{{ route('bookings.index') }}" @class(['is-current' => request()->routeIs('bookings.*')]) @if (request()->routeIs('bookings.*')) aria-current="page" @endif>Pengajuan</a>
-            <a class="primary-action" href="{{ route('items.create') }}">Tambah barang</a>
+            <nav id="primary-nav" class="header-nav" aria-label="Navigasi utama" data-nav>
+                <a href="{{ route('items.index') }}" @class(['is-current' => request()->routeIs('items.index') && ! request()->boolean('mine')]) @if (request()->routeIs('items.index') && ! request()->boolean('mine')) aria-current="page" @endif>Katalog</a>
+                <a href="{{ route('items.index', ['mine' => 1]) }}" @class(['is-current' => request()->boolean('mine')]) @if (request()->boolean('mine')) aria-current="page" @endif>Barang saya</a>
+                <a href="{{ route('bookings.index') }}" @class(['is-current' => request()->routeIs('bookings.*')]) @if (request()->routeIs('bookings.*')) aria-current="page" @endif>Pengajuan</a>
+                <a class="primary-action" href="{{ route('items.create') }}">Tambah barang</a>
 
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="secondary-action" type="submit">Keluar</button>
-            </form>
-        </nav>
-    </header>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="secondary-action" type="submit">Keluar</button>
+                </form>
+            </nav>
+        </header>
+    </div>
 
     <main class="page-main" id="main">
         @if (session('status'))
