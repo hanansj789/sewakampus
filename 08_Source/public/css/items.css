@@ -906,6 +906,22 @@ h2 { font-size: 1.375rem; }
     margin-block: var(--space-6) var(--space-4);
 }
 
+.search-control {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-control input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+}
+
+.search-control .secondary-action {
+    flex: 0 0 auto;
+    min-block-size: 52px;
+    padding-inline: var(--space-4);
+}
+
 .search-field input {
     min-block-size: 52px;
     padding-inline: var(--space-5);

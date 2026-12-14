@@ -14,52 +14,72 @@
                         : 'Barang yang sedang tersedia untuk disewa di kampus.' }}
                 </p>
             </div>
-            <p class="catalog-count" data-catalog-count>{{ $items->count() }} barang</p>
+            <p class="catalog-count" data-catalog-count>{{ $items->total() }} barang</p>
         </div>
+
+        @php
+            $filterQuery = array_filter([
+                'mine' => $mine ? 1 : null,
+                'q' => $search !== '' ? $search : null,
+                'sort' => $sort !== 'default' ? $sort : null,
+            ], fn ($value) => $value !== null);
+            $hasFilters = $search !== '' || ($category !== '' && $category !== 'all');
+        @endphp
+
+        <form class="catalog-toolbar" method="GET" action="{{ route('items.index') }}" role="search" data-catalog-form>
+            @if ($mine)
+                <input type="hidden" name="mine" value="1">
+            @endif
+            <div class="field search-field">
+                <label class="visually-hidden" for="catalog-search">Cari barang</label>
+                <div class="search-control">
+                    <input id="catalog-search" type="search" name="q" value="{{ $search }}"
+                           placeholder="Cari barang, kategori, atau lokasi"
+                           data-catalog-search autocomplete="off" enterkeyhint="search">
+                    <button class="secondary-action" type="submit">Cari</button>
+                </div>
+            </div>
+            <div class="field sort-field">
+                <label class="visually-hidden" for="catalog-sort">Urutkan</label>
+                <select id="catalog-sort" name="sort" data-catalog-sort>
+                    <option value="default" @selected($sort === 'default')>Urutan katalog</option>
+                    <option value="price-asc" @selected($sort === 'price-asc')>Harga terendah</option>
+                    <option value="price-desc" @selected($sort === 'price-desc')>Harga tertinggi</option>
+                    <option value="title" @selected($sort === 'title')>Nama A–Z</option>
+                </select>
+            </div>
+        </form>
+
+        @if ($categories->isNotEmpty())
+            <div class="filter-tabs" role="group" aria-label="Saring kategori">
+                <a class="{{ $hasFilters && $category !== '' && $category !== 'all' ? '' : 'is-current' }}"
+                   href="{{ route('items.index', $filterQuery) }}"
+                   @if ($category === '' || $category === 'all') aria-current="true" @endif>Semua</a>
+                @foreach ($categories as $name)
+                    <a class="{{ $category === $name ? 'is-current' : '' }}"
+                       href="{{ route('items.index', $filterQuery + ['category' => $name]) }}"
+                       @if ($category === $name) aria-current="true" @endif>
+                        {{ $name }}
+                    </a>
+                @endforeach
+            </div>
+        @endif
 
         @if ($items->isEmpty())
             <div class="empty-state">
-                <p>{{ $mine ? 'Belum ada listing milik Anda.' : 'Belum ada barang yang aktif di katalog.' }}</p>
-                <a class="primary-action" href="{{ route('items.create') }}">Tambah barang pertama</a>
+                @if ($hasFilters)
+                    <p>Tidak ada barang yang cocok dengan pencarian atau kategori itu.</p>
+                    <a class="secondary-action" href="{{ route('items.index', array_filter(['mine' => $mine ? 1 : null])) }}">Hapus pencarian</a>
+                @else
+                    <p>{{ $mine ? 'Belum ada listing milik Anda.' : 'Belum ada barang yang aktif di katalog.' }}</p>
+                    <a class="primary-action" href="{{ route('items.create') }}">Tambah barang pertama</a>
+                @endif
             </div>
         @else
-            <div class="catalog-toolbar">
-                <div class="field search-field">
-                    <label class="visually-hidden" for="catalog-search">Cari barang</label>
-                    <input id="catalog-search" type="search" placeholder="Cari barang, kategori, atau lokasi"
-                           data-catalog-search autocomplete="off">
-                </div>
-                <div class="field sort-field">
-                    <label class="visually-hidden" for="catalog-sort">Urutkan</label>
-                    <select id="catalog-sort" data-catalog-sort>
-                        <option value="default">Urutan katalog</option>
-                        <option value="price-asc">Harga terendah</option>
-                        <option value="price-desc">Harga tertinggi</option>
-                        <option value="title">Nama A–Z</option>
-                    </select>
-                </div>
-            </div>
-
-            @php($categories = $items->map(fn ($item) => $item->category?->name)->filter()->unique()->values())
-            @if ($categories->isNotEmpty())
-                <div class="filter-tabs" role="group" aria-label="Saring kategori">
-                    <button type="button" class="is-current" data-category-filter="all" aria-pressed="true">Semua</button>
-                    @foreach ($categories as $category)
-                        <button type="button" data-category-filter="{{ \Illuminate\Support\Str::lower($category) }}" aria-pressed="false">
-                            {{ $category }}
-                        </button>
-                    @endforeach
-                </div>
-            @endif
-
-            <ul class="item-grid" data-catalog-grid>
+            <ul class="item-grid">
                 @foreach ($items as $item)
                     @php($primary = $item->primaryPhoto)
-                    <li class="item-card"
-                        data-title="{{ \Illuminate\Support\Str::lower($item->title) }}"
-                        data-category="{{ \Illuminate\Support\Str::lower($item->category?->name ?? '') }}"
-                        data-location="{{ \Illuminate\Support\Str::lower($item->pickup_point) }}"
-                        data-price="{{ (float) $item->daily_rate }}">
+                    <li class="item-card">
                         <div class="item-photo-wrap">
                             <a class="item-photo" href="{{ route('items.show', $item) }}" tabindex="-1" aria-hidden="true">
                                 @if ($primary && \Illuminate\Support\Facades\Storage::disk('local')->exists($primary->file_path))
@@ -117,10 +137,6 @@
                     </li>
                 @endforeach
             </ul>
-
-            <p class="empty-state" data-catalog-empty hidden>
-                Tidak ada barang yang cocok dengan pencarian atau kategori itu.
-            </p>
 
             {{ $items->links('items.pagination') }}
         @endif
