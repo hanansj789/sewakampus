@@ -206,7 +206,9 @@ class ItemListingTest extends TestCase
 
     public function test_catalog_shows_placeholder_when_photo_file_is_missing(): void
     {
-        // Baris foto seed menunjuk berkas yang tidak ada di disk lokal.
+        $item = Item::query()->active()->whereHas('primaryPhoto')->latest()->orderByDesc('id')->firstOrFail();
+        $item->primaryPhoto->update(['file_path' => 'items/999/berkas-tidak-ada.jpg']);
+
         $this->actingAs($this->student())
             ->get('/items')
             ->assertOk()
