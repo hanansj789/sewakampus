@@ -8,7 +8,7 @@
     <section class="booking-panel" aria-labelledby="page-title">
         <p class="item-meta">
             {{ $booking->item?->title }}
-            <span class="status-badge status-completed">COMPLETED</span>
+            @include('partials.status-badge', ['status' => $booking->status])
         </p>
         <h1 id="page-title">Beri rating</h1>
         <p class="item-detail">
@@ -30,14 +30,14 @@
                     <option value="2" @selected(old('rating') === '2')>2 — kurang</option>
                     <option value="1" @selected(old('rating') === '1')>1 — buruk</option>
                 </select>
-                @error('rating')<p class="field-error" id="rating-error">{{ $message }}</p>@enderror
+                @error('rating')<p class="field-error" role="alert" id="rating-error">{{ $message }}</p>@enderror
             </div>
 
             <div class="field">
                 <label for="comment">Komentar (opsional)</label>
                 <textarea id="comment" name="comment" rows="3" maxlength="1000"
                           @error('comment') aria-invalid="true" aria-describedby="comment-error" @enderror>{{ old('comment') }}</textarea>
-                @error('comment')<p class="field-error" id="comment-error">{{ $message }}</p>@enderror
+                @error('comment')<p class="field-error" role="alert" id="comment-error">{{ $message }}</p>@enderror
             </div>
 
             <div class="form-actions">

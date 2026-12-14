@@ -6,7 +6,7 @@
     <section class="form-panel" aria-labelledby="page-title">
         <h1 id="page-title">Kelola listing</h1>
         <p class="intro">
-            Status: <span class="status-badge status-{{ strtolower($item->status) }}">{{ $item->status }}</span>
+            Status: @include('partials.status-badge', ['status' => $item->status])
             @if ($item->status === 'DRAFT')
                 — tambahkan foto agar tampil di katalog.
             @endif
@@ -55,7 +55,7 @@
                        @error('photo') aria-invalid="true" @enderror>
                 <img id="photo-preview-edit" class="photo-preview" alt="Pratinjau foto yang dipilih" hidden>
                 <p class="field-hint" id="photo-hint">JPG atau PNG, maksimal 5 MB.</p>
-                @error('photo')<p class="field-error" id="photo-error">{{ $message }}</p>@enderror
+                @error('photo')<p class="field-error" role="alert" id="photo-error">{{ $message }}</p>@enderror
             </div>
             <button class="secondary-action" type="submit">Unggah foto</button>
         </form>
