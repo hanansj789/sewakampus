@@ -233,3 +233,44 @@ document.addEventListener('submit', function (event) {
     button.setAttribute('aria-busy', 'true');
     button.disabled = true;
 });
+
+// Menu navigasi mobile.
+document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const nav = document.querySelector('[data-nav]');
+    if (!toggle || !nav) {
+        return;
+    }
+
+    const close = function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', function () {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+            const first = nav.querySelector('a, button');
+            if (first) {
+                first.focus();
+            }
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+            close();
+            toggle.focus();
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!nav.classList.contains('is-open')) {
+            return;
+        }
+        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+            close();
+        }
+    });
+});

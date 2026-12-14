@@ -65,7 +65,7 @@
                 <a class="primary-action auth-submit" href="{{ route('auth.keycloak.redirect') }}">Masuk dengan akun kampus</a>
 
                 <p class="privacy-note">Layanan masuk dikelola Keycloak. SewaKampus tidak menyimpan kata sandi akun kampus.</p>
-                <p class="auth-card-foot">Hanya mahasiswa terverifikasi yang dapat bertransaksi.</p>
+                <p class="auth-card-foot">Hanya mahasiswa terverifikasi yang dapat bertransaksi. Belum punya akun kampus? Hubungi admin platform untuk verifikasi KTM.</p>
             </div>
         </section>
     </main>
