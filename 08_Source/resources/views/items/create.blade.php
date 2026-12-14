@@ -20,7 +20,7 @@
                        @error('photo') aria-invalid="true" @enderror>
                 <img id="photo-preview-create" class="photo-preview" alt="Pratinjau foto yang dipilih" hidden>
                 <p class="field-hint" id="photo-hint">JPG atau PNG, maksimal 5 MB. Foto pertama menjadi foto utama.</p>
-                @error('photo')<p class="field-error" id="photo-error">{{ $message }}</p>@enderror
+                @error('photo')<p class="field-error" role="alert" id="photo-error">{{ $message }}</p>@enderror
             </div>
 
             <div class="form-actions">
