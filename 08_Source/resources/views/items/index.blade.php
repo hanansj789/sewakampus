@@ -5,7 +5,8 @@
 @section('content')
     <section aria-labelledby="page-title">
         <div class="page-heading">
-            <div>
+            <div class="page-heading-copy">
+                <p class="eyebrow">{{ $mine ? 'Listing saya' : 'Katalog kampus' }}</p>
                 <h1 id="page-title">{{ $mine ? 'Barang saya' : 'Katalog barang' }}</h1>
                 <p class="intro">
                     {{ $mine
@@ -13,11 +14,7 @@
                         : 'Barang yang sedang tersedia untuk disewa di kampus.' }}
                 </p>
             </div>
-
-            <nav class="filter-tabs" aria-label="Saringan katalog">
-                <a href="{{ route('items.index') }}" @class(['is-current' => ! $mine])>Semua barang</a>
-                <a href="{{ route('items.index', ['mine' => 1]) }}" @class(['is-current' => $mine])>Milik saya</a>
-            </nav>
+            <p class="catalog-count" data-catalog-count>{{ $items->count() }} barang</p>
         </div>
 
         @if ($items->isEmpty())
@@ -26,24 +23,57 @@
                 <a class="primary-action" href="{{ route('items.create') }}">Tambah barang pertama</a>
             </div>
         @else
-            <ul class="item-grid">
+            <div class="catalog-toolbar">
+                <div class="field search-field">
+                    <label class="visually-hidden" for="catalog-search">Cari barang</label>
+                    <input id="catalog-search" type="search" placeholder="Cari barang, kategori, atau lokasi"
+                           data-catalog-search autocomplete="off">
+                </div>
+                <div class="field sort-field">
+                    <label class="visually-hidden" for="catalog-sort">Urutkan</label>
+                    <select id="catalog-sort" data-catalog-sort>
+                        <option value="default">Urutan katalog</option>
+                        <option value="price-asc">Harga terendah</option>
+                        <option value="price-desc">Harga tertinggi</option>
+                        <option value="title">Nama A–Z</option>
+                    </select>
+                </div>
+            </div>
+
+            @php($categories = $items->map(fn ($item) => $item->category?->name)->filter()->unique()->values())
+            @if ($categories->isNotEmpty())
+                <div class="filter-tabs" role="group" aria-label="Saring kategori">
+                    <button type="button" class="is-current" data-category-filter="all" aria-pressed="true">Semua</button>
+                    @foreach ($categories as $category)
+                        <button type="button" data-category-filter="{{ \Illuminate\Support\Str::lower($category) }}" aria-pressed="false">
+                            {{ $category }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
+
+            <ul class="item-grid" data-catalog-grid>
                 @foreach ($items as $item)
-                    <li class="item-card">
-                        <div class="item-photo">
-                            @php($primary = $item->primaryPhoto)
+                    @php($primary = $item->primaryPhoto)
+                    <li class="item-card"
+                        data-title="{{ \Illuminate\Support\Str::lower($item->title) }}"
+                        data-category="{{ \Illuminate\Support\Str::lower($item->category?->name ?? '') }}"
+                        data-location="{{ \Illuminate\Support\Str::lower($item->pickup_point) }}"
+                        data-price="{{ (float) $item->daily_rate }}">
+                        <a class="item-photo" href="{{ route('items.show', $item) }}" tabindex="-1" aria-hidden="true">
                             @if ($primary && \Illuminate\Support\Facades\Storage::disk('local')->exists($primary->file_path))
                                 <img src="{{ route('items.photos.show', [$item, $primary]) }}"
-                                     alt="Foto {{ $item->title }}" width="640" height="420" loading="lazy">
+                                     alt="" width="640" height="360" loading="lazy">
                             @else
                                 <span class="photo-placeholder">Belum ada foto</span>
                             @endif
-                        </div>
+                        </a>
 
                         <div class="item-body">
                             <p class="item-meta">
-                                {{ $item->category?->name ?? 'Tanpa kategori' }}
+                                <span>{{ $item->category?->name ?? 'Tanpa kategori' }}</span>
                                 @if ($mine)
-                                    <span class="status-badge status-{{ strtolower($item->status) }}">{{ $item->status }}</span>
+                                    @include('partials.status-badge', ['status' => $item->status])
                                 @endif
                             </p>
 
@@ -51,14 +81,17 @@
                                 <a href="{{ route('items.show', $item) }}">{{ $item->title }}</a>
                             </h2>
 
-                            <p class="item-price">
-                                Rp{{ number_format((float) $item->daily_rate, 0, ',', '.') }} / hari
-                                <span class="deposit">Deposit Rp{{ number_format((float) $item->deposit_amount, 0, ',', '.') }}</span>
-                            </p>
+                            <p class="item-description">{{ \Illuminate\Support\Str::limit($item->description, 96) }}</p>
 
-                            <p class="item-detail">Kondisi: {{ \App\Models\Item::CONDITION_LABELS[$item->condition] ?? 'Tidak diketahui' }}</p>
-                            <p class="item-detail">Serah terima: {{ $item->pickup_point }}</p>
-                            <p class="item-detail">Pemilik: {{ $item->owner?->full_name ?? 'Tidak diketahui' }}</p>
+                            <div class="item-price-row">
+                                <p class="item-price">Rp{{ number_format((float) $item->daily_rate, 0, ',', '.') }} <span class="unit">/ hari</span></p>
+                                <p class="item-deposit">Deposit Rp{{ number_format((float) $item->deposit_amount, 0, ',', '.') }}</p>
+                            </div>
+
+                            <ul class="item-facts">
+                                <li>Kondisi: {{ \App\Models\Item::CONDITION_LABELS[$item->condition] ?? 'tidak diketahui' }}</li>
+                                <li>{{ $item->pickup_point }}</li>
+                            </ul>
 
                             @if ($mine)
                                 <a class="secondary-action" href="{{ route('items.edit', $item) }}">Kelola listing</a>
@@ -67,6 +100,10 @@
                     </li>
                 @endforeach
             </ul>
+
+            <p class="empty-state" data-catalog-empty hidden>
+                Tidak ada barang yang cocok dengan pencarian atau kategori itu.
+            </p>
 
             {{ $items->links('items.pagination') }}
         @endif

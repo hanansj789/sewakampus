@@ -5,10 +5,22 @@
 @section('content')
     <p class="back-link"><a href="{{ route('bookings.index') }}">← Kembali ke pengajuan</a></p>
 
+    @php
+        $out = $handovers->firstWhere('direction', 'OUT');
+        $return = $handovers->firstWhere('direction', 'RETURN');
+        $outDone = $out !== null;
+        $outConfirmed = $out?->confirmedByBothParties() ?? false;
+        $returnDone = $return !== null;
+        $returnConfirmed = $return?->confirmedByBothParties() ?? false;
+        $completed = $booking->status === 'COMPLETED';
+        $days = $booking->start_date->diffInDays($booking->end_date) + 1;
+        $rent = (float) $booking->total_amount - (float) $booking->deposit_snapshot;
+    @endphp
+
     <section class="booking-panel" aria-labelledby="page-title">
         <p class="item-meta">
             {{ $booking->item?->title }}
-            <span class="status-badge status-{{ strtolower($booking->status) }}">{{ $booking->status }}</span>
+            @include('partials.status-badge', ['status' => $booking->status])
         </p>
         <h1 id="page-title">Serah terima</h1>
         <p class="item-detail">
@@ -18,7 +30,22 @@
         <p class="item-detail">
             Penyewa: {{ $booking->renter?->full_name }} · Pemilik: {{ $booking->owner?->full_name }}
         </p>
-        <p class="item-price">Total Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}</p>
+        <p class="item-detail">Anda bertindak sebagai {{ $isRenter ? 'penyewa' : 'pemilik' }}.</p>
+
+        <ol class="steps" aria-label="Urutan serah terima">
+            <li @class(['is-done' => $outDone, 'is-current' => ! $outDone])>Catat serah terima dengan foto kondisi OUT.</li>
+            <li @class(['is-done' => $outConfirmed, 'is-current' => $outDone && ! $outConfirmed])>Konfirmasi serah terima oleh kedua pihak.</li>
+            <li @class(['is-done' => $returnDone, 'is-current' => $outConfirmed && ! $returnDone])>Catat pengembalian dengan foto kondisi RETURN.</li>
+            <li @class(['is-done' => $returnConfirmed, 'is-current' => $returnDone && ! $returnConfirmed])>Konfirmasi pengembalian oleh kedua pihak.</li>
+            <li @class(['is-done' => $completed, 'is-current' => $returnConfirmed && ! $completed])>Selesaikan transaksi.</li>
+        </ol>
+        <p class="step-hint">Penyewa atau pemilik boleh mencatat lebih dulu. Setelah satu pihak menyimpan, pihak lain menekan Konfirmasi.</p>
+
+        <dl class="price-breakdown">
+            <div><dt>Sewa {{ $days }} hari</dt><dd>Rp{{ number_format($rent, 0, ',', '.') }}</dd></div>
+            <div><dt>Deposit</dt><dd>Rp{{ number_format((float) $booking->deposit_snapshot, 0, ',', '.') }}</dd></div>
+            <div class="is-total"><dt>Total</dt><dd>Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}</dd></div>
+        </dl>
     </section>
 
     @foreach ($handovers as $handover)

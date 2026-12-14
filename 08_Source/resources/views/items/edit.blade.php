@@ -6,7 +6,7 @@
     <section class="form-panel" aria-labelledby="page-title">
         <h1 id="page-title">Kelola listing</h1>
         <p class="intro">
-            Status: <span class="status-badge status-{{ strtolower($item->status) }}">{{ $item->status }}</span>
+            Status: @include('partials.status-badge', ['status' => $item->status])
             @if ($item->status === 'DRAFT')
                 — tambahkan foto agar tampil di katalog.
             @endif

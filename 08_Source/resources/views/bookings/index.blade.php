@@ -20,7 +20,7 @@
                         <div class="booking-main">
                             <p class="item-meta">
                                 {{ $booking->item?->title }}
-                                <span class="status-badge status-{{ strtolower($booking->status) }}">{{ $booking->status }}</span>
+                                @include('partials.status-badge', ['status' => $booking->status])
                             </p>
                             <p class="item-detail">
                                 Penyewa: {{ $booking->renter?->full_name }}
@@ -31,9 +31,22 @@
                             <p class="item-detail">
                                 {{ $booking->start_date->format('d-m-Y') }} sampai {{ $booking->end_date->format('d-m-Y') }}
                             </p>
-                            <p class="item-price">
-                                Total Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}
-                                <span class="deposit">Termasuk deposit Rp{{ number_format((float) $booking->deposit_snapshot, 0, ',', '.') }}</span>
+                            @php($days = $booking->start_date->diffInDays($booking->end_date) + 1)
+                            @php($rent = (float) $booking->total_amount - (float) $booking->deposit_snapshot)
+                            <dl class="price-breakdown">
+                                <div><dt>Sewa {{ $days }} hari</dt><dd>Rp{{ number_format($rent, 0, ',', '.') }}</dd></div>
+                                <div><dt>Deposit</dt><dd>Rp{{ number_format((float) $booking->deposit_snapshot, 0, ',', '.') }}</dd></div>
+                                <div class="is-total"><dt>Total</dt><dd>Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}</dd></div>
+                            </dl>
+                            <p class="next-action">
+                                {{ match ($booking->status) {
+                                    'PENDING' => 'Menunggu keputusan Anda.',
+                                    'APPROVED' => 'Catat serah terima, atau tunggu penyewa mencatat lebih dulu.',
+                                    'HANDED_OVER' => 'Catat pengembalian setelah barang kembali.',
+                                    'RETURNED' => 'Selesaikan transaksi.',
+                                    'COMPLETED' => 'Transaksi selesai.',
+                                    default => 'Tidak ada tindakan.',
+                                } }}
                             </p>
                             @if ($booking->renter_note)
                                 <p class="item-detail">Catatan: {{ $booking->renter_note }}</p>
@@ -82,7 +95,7 @@
                         <div class="booking-main">
                             <p class="item-meta">
                                 {{ $booking->item?->title }}
-                                <span class="status-badge status-{{ strtolower($booking->status) }}">{{ $booking->status }}</span>
+                                @include('partials.status-badge', ['status' => $booking->status])
                             </p>
                             <p class="item-detail">
                                 Pemilik: {{ $booking->owner?->full_name }}
@@ -93,8 +106,28 @@
                             <p class="item-detail">
                                 {{ $booking->start_date->format('d-m-Y') }} sampai {{ $booking->end_date->format('d-m-Y') }}
                             </p>
-                            <p class="item-price">
-                                Total Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}
+                            @php($days = $booking->start_date->diffInDays($booking->end_date) + 1)
+                            @php($rent = (float) $booking->total_amount - (float) $booking->deposit_snapshot)
+                            <dl class="price-breakdown">
+                                <div><dt>Sewa {{ $days }} hari</dt><dd>Rp{{ number_format($rent, 0, ',', '.') }}</dd></div>
+                                <div><dt>Deposit</dt><dd>Rp{{ number_format((float) $booking->deposit_snapshot, 0, ',', '.') }}</dd></div>
+                                <div class="is-total"><dt>Total</dt><dd>Rp{{ number_format((float) $booking->total_amount, 0, ',', '.') }}</dd></div>
+                            </dl>
+                            @if ($booking->status === 'REJECTED')
+                                @php($rejection = $booking->statusHistory()->where('to_status', 'REJECTED')->latest('id')->first())
+                                @if ($rejection?->reason)
+                                    <p class="rejection-reason">Alasan penolakan: {{ $rejection->reason }}</p>
+                                @endif
+                            @endif
+                            <p class="next-action">
+                                {{ match ($booking->status) {
+                                    'PENDING' => 'Menunggu keputusan pemilik.',
+                                    'APPROVED' => 'Tunggu pemilik mencatat serah terima, lalu konfirmasi.',
+                                    'HANDED_OVER' => 'Kembalikan barang dan catat pengembalian.',
+                                    'RETURNED' => 'Menunggu transaksi diselesaikan.',
+                                    'COMPLETED' => 'Beri rating jika belum.',
+                                    default => 'Tidak ada tindakan.',
+                                } }}
                             </p>
                         </div>
 

@@ -8,7 +8,7 @@
     <section class="booking-panel" aria-labelledby="page-title">
         <p class="item-meta">
             {{ $booking->item?->title }}
-            <span class="status-badge status-completed">COMPLETED</span>
+            @include('partials.status-badge', ['status' => $booking->status])
         </p>
         <h1 id="page-title">Beri rating</h1>
         <p class="item-detail">

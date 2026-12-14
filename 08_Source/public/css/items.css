@@ -56,8 +56,7 @@ h2 {
     margin: 0 0 0.5rem;
 }
 
-h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
-h2 { font-size: 1.25rem; }
+h2 { font-size: 1.375rem; }
 
 .flash {
     padding: 0.9rem 1.1rem;
@@ -85,7 +84,7 @@ h2 { font-size: 1.25rem; }
 
 .filter-tabs a.is-current {
     background: var(--color-ink);
-    color: #fff;
+    color: var(--color-on-dark);
     border-color: var(--color-ink);
 }
 
@@ -177,9 +176,9 @@ h2 { font-size: 1.25rem; }
     color: var(--color-ink);
 }
 
-.status-active { background: #E4EFE1; border-color: #C7DCC1; }
-.status-paused { background: #F3E7D2; border-color: #E2D2B4; }
-.status-draft { background: #EDEBE6; border-color: #DAD5CA; }
+.status-active { background: var(--color-success-muted); border-color: var(--color-success-border); }
+.status-paused { background: var(--color-warning-muted); border-color: var(--color-warning-border); }
+.status-draft { background: var(--color-neutral); border-color: var(--color-neutral-border); }
 
 .empty-state {
     border: 1px dashed var(--color-border);
@@ -220,9 +219,9 @@ h2 { font-size: 1.25rem; }
 .field textarea {
     min-block-size: 44px;
     padding: 0.6rem 0.75rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-control);
     border-radius: 0.5rem;
-    background: #fff;
+    background: var(--color-bg-surface);
     font: inherit;
     color: inherit;
 }
@@ -313,7 +312,7 @@ h2 { font-size: 1.25rem; }
 
 .catalog-pagination [aria-current="page"] {
     background: var(--color-ink);
-    color: #fff;
+    color: var(--color-on-dark);
 }
 
 @media (max-width: 640px) {
@@ -447,7 +446,7 @@ h2 { font-size: 1.25rem; }
     place-items: center;
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
-    background: #fff;
+    background: var(--color-bg-surface);
     font-variant-numeric: tabular-nums;
 }
 
@@ -461,8 +460,8 @@ h2 { font-size: 1.25rem; }
         -45deg,
         var(--color-accent-soft),
         var(--color-accent-soft) 6px,
-        #fff 6px,
-        #fff 12px
+        var(--color-bg-surface) 6px,
+        var(--color-bg-surface) 12px
     );
     color: var(--color-muted);
     text-decoration: line-through;
@@ -504,8 +503,8 @@ h2 { font-size: 1.25rem; }
         -45deg,
         var(--color-accent-soft),
         var(--color-accent-soft) 3px,
-        #fff 3px,
-        #fff 6px
+        var(--color-bg-surface) 3px,
+        var(--color-bg-surface) 6px
     );
 }
 
@@ -522,10 +521,10 @@ h2 { font-size: 1.25rem; }
 
 /* Pengajuan sewa */
 
-.status-pending { background: #F3E7D2; border-color: #E2D2B4; }
-.status-approved { background: #E4EFE1; border-color: #C7DCC1; }
-.status-rejected { background: #F5E1DE; border-color: #E5C4BE; }
-.status-cancelled { background: #EDEBE6; border-color: #DAD5CA; }
+.status-pending { background: var(--color-warning-muted); border-color: var(--color-warning-border); }
+.status-approved { background: var(--color-success-muted); border-color: var(--color-success-border); }
+.status-rejected { background: var(--color-error-muted); border-color: var(--color-error-border); }
+.status-cancelled { background: var(--color-neutral); border-color: var(--color-neutral-border); }
 
 .booking-panel {
     background: var(--color-bg-surface);
@@ -579,7 +578,7 @@ h2 { font-size: 1.25rem; }
 .reject-form input {
     min-block-size: 44px;
     padding: 0.5rem 0.75rem;
-    border: 1px solid var(--color-border);
+    border: 1px solid var(--color-border-control);
     border-radius: 0.5rem;
     font: inherit;
     min-inline-size: 14rem;
@@ -630,7 +629,7 @@ h2 { font-size: 1.25rem; }
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
     padding: 0.85rem 1rem;
-    background: #fff;
+    background: var(--color-bg-surface);
 }
 
 .review-card p {
@@ -645,4 +644,700 @@ h2 { font-size: 1.25rem; }
     border: 1px solid var(--color-border);
     border-radius: 0.5rem;
     object-fit: cover;
+}
+
+/* ── Astryx alignment layer ───────────────────────────────────────────── */
+
+.form-actions .primary-action,
+.form-actions .secondary-action,
+.form-actions .ghost-action {
+    width: auto;
+    margin-block-start: 0;
+}
+
+.header-nav a[aria-current="page"] {
+    border-block-end-color: var(--color-accent);
+}
+
+.skip-link {
+    position: absolute;
+    inset-block-start: -100%;
+    inset-inline-start: var(--space-4);
+    z-index: 10;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-element);
+}
+
+.skip-link:focus {
+    inset-block-start: var(--space-2);
+}
+
+.item-card {
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.item-card:hover,
+.item-card:focus-within {
+    border-color: var(--color-border-control);
+    box-shadow: var(--shadow-low);
+}
+
+.status-active,
+.status-handed_over {
+    background: var(--color-success-muted);
+    border-color: var(--color-success-border);
+}
+
+.status-paused,
+.status-pending {
+    background: var(--color-warning-muted);
+    border-color: var(--color-warning-border);
+}
+
+.status-draft,
+.status-cancelled,
+.status-returned {
+    background: var(--color-neutral);
+    border-color: var(--color-neutral-border);
+}
+
+.status-approved,
+.status-completed {
+    background: var(--color-success-muted);
+    border-color: var(--color-success-border);
+}
+
+.status-rejected {
+    background: var(--color-error-muted);
+    border-color: var(--color-error-border);
+}
+
+/* Records as rows, not cards */
+.booking-list {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-bg-surface);
+    overflow: hidden;
+}
+
+.booking-card {
+    border: 0;
+    border-block-end: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: var(--space-4);
+    background: var(--color-bg-surface);
+    align-items: flex-start;
+}
+
+.booking-card > .secondary-action,
+.booking-card > .primary-action,
+.booking-card > form {
+    align-self: flex-start;
+}
+
+.booking-card:last-child {
+    border-block-end: 0;
+}
+
+.next-action {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.rejection-reason {
+    margin: 0;
+    color: var(--color-error);
+    font-size: 0.9rem;
+}
+
+.price-breakdown {
+    display: grid;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    font-size: 0.9rem;
+}
+
+.price-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.price-breakdown dt,
+.price-breakdown dd {
+    margin: 0;
+}
+
+.price-breakdown dd {
+    font-variant-numeric: tabular-nums;
+}
+
+.price-breakdown .is-total {
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-1);
+    font-weight: 700;
+}
+
+.steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: var(--space-2);
+    margin: var(--space-3) 0;
+    padding: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: var(--space-2);
+    align-items: start;
+    color: var(--color-muted);
+}
+
+.steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.steps li.is-current {
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+.steps li.is-current::before {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+.steps li.is-done::before {
+    content: "✓";
+    border-color: var(--color-success-border);
+    background: var(--color-success-muted);
+    color: var(--color-ink);
+}
+
+.calendar-day {
+    inline-size: 100%;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.calendar-day:hover:not(:disabled) {
+    border-color: var(--color-accent);
+}
+
+.calendar-day:focus-visible {
+    outline: var(--focus-width) solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.calendar-day:disabled {
+    cursor: not-allowed;
+}
+
+.calendar-day[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+    text-decoration: none;
+}
+
+.calendar-day.is-in-range {
+    background: var(--color-accent-muted);
+}
+
+.calendar-day.is-unavailable[aria-pressed="true"] {
+    background: var(--color-accent);
+}
+
+.date-summary {
+    margin: var(--space-2) 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.step-hint {
+    margin: var(--space-1) 0 0;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.calendar-grid > li {
+    display: grid;
+}
+
+.calendar-day.is-empty {
+    pointer-events: none;
+}
+
+/* ── Struktur katalog ala Astryx LibraryPage ─────────────────────────── */
+
+.page-heading-copy {
+    max-inline-size: 44rem;
+}
+
+.catalog-count {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.catalog-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: var(--space-3);
+    margin-block: var(--space-6) var(--space-4);
+}
+
+.search-field input {
+    min-block-size: 52px;
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
+}
+
+.sort-field select {
+    min-block-size: 52px;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border-control);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
+    font: inherit;
+}
+
+.filter-tabs button {
+    min-block-size: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.filter-tabs button.is-current {
+    background: var(--color-ink);
+    color: var(--color-bg-surface);
+    border-color: var(--color-ink);
+}
+
+.filter-tabs button:focus-visible {
+    outline: var(--focus-width) solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.item-card .item-photo {
+    aspect-ratio: 16 / 9;
+    text-decoration: none;
+}
+
+.item-body {
+    padding: var(--space-5);
+    gap: var(--space-2);
+}
+
+.item-meta span:first-child {
+    color: var(--color-muted);
+}
+
+.item-title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.item-description {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.item-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-start: var(--space-1);
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-3);
+}
+
+.item-price {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.item-price .unit {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.item-deposit {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.item-facts {
+    display: grid;
+    gap: 0.2rem;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+.item-card .secondary-action {
+    width: auto;
+    margin-block-start: var(--space-2);
+    align-self: start;
+}
+
+@media (max-width: 640px) {
+    .catalog-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-count {
+        display: none;
+    }
+
+    .item-price-row {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+}
+
+/* ── Detail dua kolom ala Astryx ProductDetailPage ───────────────────── */
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.detail-main {
+    display: grid;
+    gap: var(--space-6);
+    min-inline-size: 0;
+}
+
+.detail-aside {
+    position: sticky;
+    inset-block-start: calc(5rem + var(--space-4));
+    display: grid;
+    gap: var(--space-4);
+}
+
+.detail-aside .primary-action,
+.detail-aside .secondary-action {
+    width: 100%;
+    margin-block-start: 0;
+}
+
+.booking-summary {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-bg-surface);
+}
+
+.booking-summary h1 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.1;
+}
+
+.price-large {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.price-large span {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.rating-line {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--color-bronze);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+}
+
+.rating-line span:last-child {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+}
+
+.summary-list {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.summary-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    padding-block-start: var(--space-2);
+    font-size: 0.9rem;
+}
+
+.summary-list span:first-child {
+    color: var(--color-muted);
+}
+
+.gallery-panel,
+.content-panel {
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-bg-surface);
+}
+
+.gallery-hero {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-element);
+    background: var(--color-bg-muted);
+}
+
+.gallery-empty {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-element);
+    background: var(--color-bg-muted);
+}
+
+.gallery-thumbs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gallery-thumb {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-element);
+    background: none;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-thumb img {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.gallery-thumb.is-current {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-end: var(--space-3);
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+}
+
+.meta-grid dt {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.meta-grid dd {
+    margin: 0.2rem 0 0;
+    font-weight: 700;
+}
+
+/* ── Dashboard berbasis kartu aksi ───────────────────────────────────── */
+
+.dashboard-hero {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-bg-surface);
+}
+
+.dashboard-hero h1 {
+    margin: var(--space-1) 0 var(--space-2);
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+}
+
+.action-card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-bg-surface);
+    text-decoration: none;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.action-card:hover,
+.action-card:focus-visible {
+    border-color: var(--color-border-control);
+    box-shadow: var(--shadow-low);
+}
+
+.action-card h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.action-card p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1024px) {
+    .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detail-aside {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .meta-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.filter-tabs {
+    flex-wrap: wrap;
+}
+
+.item-price {
+    white-space: nowrap;
+}
+
+.detail-aside {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.detail-main {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+@media (max-width: 1024px) {
+    .detail-aside {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .detail-main {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+.detail-layout {
+    grid-template-columns: minmax(0, 1fr) 25rem;
+}
+
+.booking-summary h1 {
+    font-size: clamp(1.75rem, 2.2vw, 2.25rem);
+}
+
+@media (max-width: 1024px) {
+    .detail-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .detail-aside {
+        grid-column: 1;
+        grid-row: 1;
+        position: static;
+    }
+
+    .detail-main {
+        grid-column: 1;
+        grid-row: 2;
+    }
 }
