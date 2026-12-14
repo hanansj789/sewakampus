@@ -213,3 +213,23 @@ Ukuran dan state:
 - **Bentuk:** tombol pill (prototipe), kartu katalog 16:9 (prototipe), input radius 8, kartu 12.
 
 **Status Fase 3:** token dan tombol, kartu katalog (16:9, badge ketersediaan, rating, klik penuh), `role="alert"` pada error, state loading submit, nama aksesibel thumbnail, dan perbaikan tinggi gambar sudah diimplementasikan. Sisa: menu mobile, tabel/dashboard KPI, fallback KTM.
+
+## 10. Verifikasi Fase 3–5
+
+| Pemeriksaan | Hasil |
+|---|---|
+| `php artisan test` | 80 lulus, 252 assertion |
+| `pint --test` | lulus |
+| `view:cache` | lulus |
+| 360 px | tanpa scroll horizontal pada login, katalog, detail, pengajuan, dashboard (`scrollWidth` 345) |
+| 768 px | tanpa scroll horizontal (`scrollWidth` 753) |
+| 1440 px | tanpa scroll horizontal (`scrollWidth` 1425–1440) |
+| Kontras teks | tinta 16,47; sekunder 5,51; maroon 7,32; putih di maroon 7,32 |
+| Batas kontrol | `#918E87` 3,27:1 |
+| Target sentuh | tombol 48, nav/filter/pagination 44, sel kalender 48 |
+| Error form | 16 pesan memakai `role="alert"` |
+| Thumbnail galeri | `aria-label` dan `aria-pressed` |
+
+Screenshot before/after: `docs/screenshots/`.
+
+**Sisa yang jujur:** menu mobile masih berupa wrap, dashboard belum punya KPI/tabel karena data belum tersedia, fallback KTM belum punya rute, dan input tanggal tetap native.
