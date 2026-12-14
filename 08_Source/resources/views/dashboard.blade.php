@@ -60,7 +60,7 @@
                 <thead>
                     <tr>
                         <th scope="col">Barang</th>
-                        <th scope="col">Peran</th>
+                        <th scope="col">{{ $isAdminDashboard ? 'Pihak' : 'Peran' }}</th>
                         <th scope="col">Tanggal</th>
                         <th scope="col">Status</th>
                         <th scope="col" class="is-number">Total</th>
@@ -70,8 +70,13 @@
                     @foreach ($recentBookings as $booking)
                         <tr>
                             <td data-label="Barang">{{ $booking->item?->title ?? 'Barang dihapus' }}</td>
-                            <td data-label="Peran">
-                                {{ $booking->owner_id === auth()->id() ? 'Pemilik' : ($booking->renter_id === auth()->id() ? 'Penyewa' : 'Admin') }}
+                            <td data-label="{{ $isAdminDashboard ? 'Pihak' : 'Peran' }}">
+                                @if ($isAdminDashboard)
+                                    <span class="party-line">Penyewa: {{ $booking->renter?->full_name ?? '—' }}</span>
+                                    <span class="party-line is-muted">Pemilik: {{ $booking->owner?->full_name ?? '—' }}</span>
+                                @else
+                                    {{ $booking->owner_id === auth()->id() ? 'Pemilik' : ($booking->renter_id === auth()->id() ? 'Penyewa' : 'Admin') }}
+                                @endif
                             </td>
                             <td data-label="Tanggal">
                                 {{ $booking->start_date->format('d-m-Y') }} – {{ $booking->end_date->format('d-m-Y') }}
