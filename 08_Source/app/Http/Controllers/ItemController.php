@@ -21,18 +21,53 @@ class ItemController extends Controller
     public function index(Request $request): View
     {
         $mine = $request->boolean('mine');
+        $search = trim((string) $request->query('q', ''));
+        $category = trim((string) $request->query('category', ''));
+        $sort = (string) $request->query('sort', 'default');
 
-        $query = Item::with(['category', 'owner', 'primaryPhoto'])->latest();
-
+        $base = Item::query();
         if ($mine) {
-            $query->where('owner_id', $request->user()->id);
+            $base->where('owner_id', $request->user()->id);
         } else {
-            $query->active();
+            $base->active();
         }
+
+        $categories = ItemCategory::query()
+            ->whereIn('id', (clone $base)->whereNotNull('category_id')->select('category_id'))
+            ->orderBy('name')
+            ->pluck('name');
+
+        $query = (clone $base)->with(['category', 'owner', 'primaryPhoto']);
+
+        if ($search !== '') {
+            $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $search).'%';
+
+            $query->where(function ($builder) use ($like) {
+                $builder->where('title', 'like', $like)
+                    ->orWhere('description', 'like', $like)
+                    ->orWhere('pickup_point', 'like', $like)
+                    ->orWhereHas('category', fn ($relation) => $relation->where('name', 'like', $like));
+            });
+        }
+
+        if ($category !== '' && $category !== 'all') {
+            $query->whereHas('category', fn ($relation) => $relation->where('name', $category));
+        }
+
+        match ($sort) {
+            'price-asc' => $query->orderBy('daily_rate')->orderBy('id'),
+            'price-desc' => $query->orderByDesc('daily_rate')->orderBy('id'),
+            'title' => $query->orderBy('title'),
+            default => $query->latest()->orderByDesc('id'),
+        };
 
         return view('items.index', [
             'items' => $query->paginate(12)->withQueryString(),
             'mine' => $mine,
+            'search' => $search,
+            'category' => $category,
+            'sort' => in_array($sort, ['default', 'price-asc', 'price-desc', 'title'], true) ? $sort : 'default',
+            'categories' => $categories,
         ]);
     }
 

@@ -114,86 +114,20 @@ document.addEventListener('DOMContentLoaded', function () {
     paint();
 });
 
-// Pencarian, saring kategori, dan urutan katalog di sisi klien.
+// Urutan katalog dikirim ke server saat pilihan berubah.
 document.addEventListener('DOMContentLoaded', function () {
-    const grid = document.querySelector('[data-catalog-grid]');
-    if (!grid) {
+    const form = document.querySelector('[data-catalog-form]');
+    if (!form) {
         return;
     }
 
-    const cards = Array.from(grid.children);
-    const original = cards.slice();
-    const search = document.querySelector('[data-catalog-search]');
-    const sort = document.querySelector('[data-catalog-sort]');
-    const filters = Array.from(document.querySelectorAll('[data-category-filter]'));
-    const count = document.querySelector('[data-catalog-count]');
-    const empty = document.querySelector('[data-catalog-empty]');
-    let category = 'all';
-
-    const apply = function () {
-        const query = (search ? search.value : '').toLowerCase().trim();
-        let visible = 0;
-
-        cards.forEach(function (card) {
-            const title = card.getAttribute('data-title') || '';
-            const cardCategory = card.getAttribute('data-category') || '';
-            const location = card.getAttribute('data-location') || '';
-            const matchesQuery = !query || title.includes(query) || cardCategory.includes(query) || location.includes(query);
-            const matchesCategory = category === 'all' || cardCategory === category;
-            const show = matchesQuery && matchesCategory;
-
-            card.hidden = !show;
-            if (show) {
-                visible += 1;
-            }
-        });
-
-        if (count) {
-            count.textContent = visible + ' barang';
-        }
-
-        if (empty) {
-            empty.hidden = visible !== 0;
-        }
-    };
-
-    if (search) {
-        search.addEventListener('input', apply);
-    }
-
-    filters.forEach(function (button) {
-        button.addEventListener('click', function () {
-            category = button.getAttribute('data-category-filter');
-            filters.forEach(function (other) {
-                const current = other === button;
-                other.classList.toggle('is-current', current);
-                other.setAttribute('aria-pressed', current ? 'true' : 'false');
-            });
-            apply();
-        });
-    });
+    const sort = form.querySelector('[data-catalog-sort]');
 
     if (sort) {
         sort.addEventListener('change', function () {
-            const value = sort.value;
-            const sorted = value === 'default' ? original.slice() : cards.slice().sort(function (a, b) {
-                if (value === 'price-asc') {
-                    return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
-                }
-                if (value === 'price-desc') {
-                    return Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price'));
-                }
-                return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
-            });
-
-            sorted.forEach(function (card) {
-                grid.appendChild(card);
-            });
-            apply();
+            form.requestSubmit();
         });
     }
-
-    apply();
 });
 
 // Ganti foto utama dari thumbnail detail barang.

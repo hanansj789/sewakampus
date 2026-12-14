@@ -222,4 +222,61 @@ class ItemListingTest extends TestCase
             ->assertSee('aria-describedby="photo-hint"', false)
             ->assertSee('photo-preview-create', false);
     }
+
+    public function test_catalog_search_reaches_items_beyond_the_first_page(): void
+    {
+        $student = $this->student();
+
+        $outside = Item::query()->active()->latest()->orderByDesc('id')->skip(12)->firstOrFail();
+
+        $this->actingAs($student)
+            ->get('/items?'.http_build_query(['q' => $outside->title]))
+            ->assertOk()
+            ->assertSee($outside->title)
+            ->assertSee('1 barang');
+    }
+
+    public function test_catalog_search_by_pickup_point(): void
+    {
+        $student = $this->student();
+
+        $item = Item::query()->active()->latest()->orderByDesc('id')->firstOrFail();
+
+        $this->actingAs($student)
+            ->get('/items?'.http_build_query(['q' => $item->pickup_point]))
+            ->assertOk()
+            ->assertSee($item->pickup_point);
+    }
+
+    public function test_catalog_sorts_by_lowest_price_across_pages(): void
+    {
+        $student = $this->student();
+
+        $cheapest = Item::query()->active()->orderBy('daily_rate')->orderBy('id')->firstOrFail();
+
+        $this->actingAs($student)
+            ->get('/items?sort=price-asc')
+            ->assertOk()
+            ->assertSeeInOrder([$cheapest->title, 'Rp'.number_format((float) $cheapest->daily_rate, 0, ',', '.')]);
+    }
+
+    public function test_catalog_shows_empty_state_and_reset_link_when_search_has_no_match(): void
+    {
+        $this->actingAs($this->student())
+            ->get('/items?q=zzztidakada')
+            ->assertOk()
+            ->assertSee('Tidak ada barang yang cocok')
+            ->assertSee('Hapus pencarian')
+            ->assertDontSee('item-grid', false);
+    }
+
+    public function test_catalog_keeps_search_and_sort_when_choosing_a_category(): void
+    {
+        $this->actingAs($this->student())
+            ->get('/items?'.http_build_query(['q' => 'a', 'sort' => 'title']))
+            ->assertOk()
+            ->assertSee('q=a', false)
+            ->assertSee('sort=title', false)
+            ->assertSee('Saring kategori');
+    }
 }
