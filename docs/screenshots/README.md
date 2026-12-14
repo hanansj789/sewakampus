@@ -11,6 +11,8 @@ Before diambil dari evidence P15 sebelum perapian; after diambil setelah Fase 3 
 | Detail | `before/detail-1440.png` | `after/detail-1440.png` |
 | Pengajuan | `before/pengajuan-1440.png` | `after/pengajuan-1440.png` |
 | Dashboard | `before/dashboard-1440.png` | `after/dashboard-1440.png` |
+| Keycloak login | form lama (tombol hitam, input border `#CFC7B8`) | `after/keycloak-login-1120.png` |
+| Menu mobile | nav wrap dua baris | `after/mobile-menu-360.png` |
 
 Catatan:
 

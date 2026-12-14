@@ -233,3 +233,12 @@ Ukuran dan state:
 Screenshot before/after: `docs/screenshots/`.
 
 **Sisa yang jujur:** menu mobile masih berupa wrap, dashboard belum punya KPI/tabel karena data belum tersedia, fallback KTM belum punya rute, dan input tanggal tetap native.
+
+## 11. Tindak lanjut 14 Desember 2026
+
+- **Keycloak:** tema `sewakampus` diselaraskan dengan form Astryx: kartu radius 12, input 44 px radius 8 border `#918E87`, tombol primary maroon 48 px, fokus 2 px, label 13 px. Sumber ada di `08_Source/keycloak/themes/sewakampus/login/resources/css/sewakampus.css`; salinan deployment harus disamakan ke `C:/Users/ASUS/tools/keycloak/keycloak-26.4.0/themes/sewakampus/...` lalu Keycloak dijalankan ulang.
+- **Welcome:** `welcome.blade.php` dihapus karena tidak dirutekan dan memuat Tailwind/merah Laravel. `/` tetap dialihkan ke dashboard.
+- **Menu mobile:** tombol `Menu` 44 px, panel navigasi, `aria-expanded`, fokus pindah ke tautan pertama, Escape menutup dan mengembalikan fokus, klik luar menutup.
+- **Dashboard:** KPI dan tabel pengajuan terbaru memakai data nyata melalui `App\View\Composers\DashboardComposer`; tidak ada angka karangan. Tabel berubah menjadi daftar kartu di ≤768 px.
+- **KTM:** belum ada rute/controller/alur unggah. UI hanya menambahkan arahan "Hubungi admin platform untuk verifikasi KTM"; tidak ada tautan palsu.
+- **Verifikasi:** 80 tes lulus (252 assertion), Pint lulus, tanpa scroll horizontal 360/768/1440.
