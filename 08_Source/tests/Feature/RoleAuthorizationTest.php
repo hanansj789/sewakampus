@@ -28,7 +28,11 @@ class RoleAuthorizationTest extends TestCase
     {
         $admin = User::query()->where('role', 'ADMIN')->where('account_status', 'ACTIVE')->firstOrFail();
 
-        $this->actingAs($admin)->get('/admin/dashboard')->assertOk();
+        $this->actingAs($admin)->get('/admin/dashboard')
+            ->assertOk()
+            ->assertSee('Pihak')
+            ->assertSee('Penyewa:')
+            ->assertSee('Pemilik:');
     }
 
     public function test_dashboard_redirects_by_database_role(): void
