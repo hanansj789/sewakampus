@@ -16,6 +16,7 @@
     --color-ink: #141414;
     --color-muted: #656159;
     --color-border: #E4DFD4;
+    --color-border-strong: #CFC7B8;
     --color-border-control: #918E87;
     --color-text-disabled: #9B9891;
     --color-accent: #9F2D20;
@@ -56,11 +57,11 @@
 
     /* Controls */
     --control-sm: 44px;
-    --control-md: 52px;
+    --control-md: 48px;
 
     /* Focus and elevation */
-    --focus-width: 3px;
-    --focus-offset: 3px;
+    --focus-width: 2px;
+    --focus-offset: 2px;
     --shadow-low: 0 1px 2px rgba(20, 20, 20, 0.08);
 
     /* Layout */
@@ -106,7 +107,7 @@ button:focus-visible {
     justify-content: space-between;
     gap: var(--space-4);
     width: min(calc(100% - 2 * var(--space-page)), var(--content-max));
-    min-block-size: 5rem;
+    min-block-size: 4rem;
     margin-inline: auto;
     border-block-end: 1px solid var(--color-border);
 }
@@ -121,7 +122,7 @@ button:focus-visible {
 
 .page-main {
     display: grid;
-    min-block-size: calc(100dvh - 5rem);
+    min-block-size: calc(100dvh - 4rem);
     place-items: center;
     padding: var(--space-8) var(--space-page) 4rem;
 }
@@ -144,7 +145,7 @@ button:focus-visible {
 }
 
 .auth-entry h1 {
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
     line-height: 1.15;
 }
 
@@ -156,7 +157,7 @@ button:focus-visible {
 h1 {
     margin: 0;
     font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.1;
@@ -177,9 +178,9 @@ h1 {
     min-block-size: var(--control-md);
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-ink);
+    border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-full);
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-5);
     font: inherit;
     font-weight: 600;
     text-align: center;
@@ -191,8 +192,9 @@ h1 {
 .primary-action {
     width: 100%;
     margin-block-start: var(--space-8);
-    background: var(--color-ink);
-    color: var(--color-bg-surface);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
 }
 
 .secondary-action {
@@ -203,27 +205,58 @@ h1 {
 .ghost-action {
     border-color: transparent;
     background: transparent;
-    color: var(--color-ink);
+    color: var(--color-muted);
 }
 
-.primary-action:hover,
+.primary-action:hover {
+    border-color: var(--color-accent-hover);
+    background: var(--color-accent-hover);
+    color: var(--color-on-accent);
+}
+
 .secondary-action:hover,
 .ghost-action:hover {
     background: var(--color-bg-muted);
     color: var(--color-ink);
 }
 
-.primary-action:active,
+.primary-action:active {
+    border-color: var(--color-accent-pressed);
+    background: var(--color-accent-pressed);
+    color: var(--color-on-accent);
+}
+
 .secondary-action:active,
 .ghost-action:active {
-    background: var(--color-accent-pressed);
-    border-color: var(--color-accent-pressed);
-    color: var(--color-on-accent);
+    background: var(--color-accent-muted);
+    color: var(--color-ink);
+}
+
+.danger-action {
+    display: inline-flex;
+    min-block-size: var(--control-md);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid var(--color-error-border);
+    border-radius: var(--radius-full);
+    background: var(--color-error-muted);
+    color: var(--color-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.danger-action:hover {
+    /* #F5E1DE digelapkan 8% ke arah #141414 */
+    background: color-mix(in srgb, var(--color-error-muted) 92%, var(--color-ink));
 }
 
 .primary-action:disabled,
 .secondary-action:disabled,
-.ghost-action:disabled {
+.ghost-action:disabled,
+.danger-action:disabled {
     cursor: not-allowed;
     opacity: 0.55;
 }
@@ -311,7 +344,7 @@ h1 {
 
 .auth-brand h1 {
     margin: 0;
-    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    font-size: clamp(2rem, 4vw, 2.5rem);
     line-height: 1.05;
 }
 

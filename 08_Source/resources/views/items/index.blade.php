@@ -60,14 +60,21 @@
                         data-category="{{ \Illuminate\Support\Str::lower($item->category?->name ?? '') }}"
                         data-location="{{ \Illuminate\Support\Str::lower($item->pickup_point) }}"
                         data-price="{{ (float) $item->daily_rate }}">
-                        <a class="item-photo" href="{{ route('items.show', $item) }}" tabindex="-1" aria-hidden="true">
-                            @if ($primary && \Illuminate\Support\Facades\Storage::disk('local')->exists($primary->file_path))
-                                <img src="{{ route('items.photos.show', [$item, $primary]) }}"
-                                     alt="" width="640" height="360" loading="lazy">
+                        <div class="item-photo-wrap">
+                            <a class="item-photo" href="{{ route('items.show', $item) }}" tabindex="-1" aria-hidden="true">
+                                @if ($primary && \Illuminate\Support\Facades\Storage::disk('local')->exists($primary->file_path))
+                                    <img src="{{ route('items.photos.show', [$item, $primary]) }}"
+                                         alt="" width="640" height="360" loading="lazy">
+                                @else
+                                    <span class="photo-placeholder">Belum ada foto</span>
+                                @endif
+                            </a>
+                            @if ($item->status === 'ACTIVE')
+                                <span class="status-badge status-active">Tersedia</span>
                             @else
-                                <span class="photo-placeholder">Belum ada foto</span>
+                                <span class="status-badge status-paused">Tidak tersedia</span>
                             @endif
-                        </a>
+                        </div>
 
                         <div class="item-body">
                             <p class="item-meta">
@@ -80,6 +87,16 @@
                             <h2 class="item-title">
                                 <a href="{{ route('items.show', $item) }}">{{ $item->title }}</a>
                             </h2>
+
+                            @if ((int) $item->review_count > 0)
+                                <p class="item-rating">
+                                    <span class="stars" aria-hidden="true">{{ str_repeat('★', (int) round((float) $item->average_rating)) }}{{ str_repeat('☆', 5 - (int) round((float) $item->average_rating)) }}</span>
+                                    {{ number_format((float) $item->average_rating, 1, ',', '.') }} ({{ $item->review_count }})
+                                    · {{ $item->owner?->full_name ?? 'Tanpa pemilik' }}
+                                </p>
+                            @else
+                                <p class="item-rating">Belum ada ulasan · {{ $item->owner?->full_name ?? 'Tanpa pemilik' }}</p>
+                            @endif
 
                             <p class="item-description">{{ \Illuminate\Support\Str::limit($item->description, 96) }}</p>
 

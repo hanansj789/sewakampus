@@ -137,9 +137,9 @@ h2 { font-size: 1.375rem; }
     gap: 0.5rem;
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
 }
 
 .item-title {
@@ -167,9 +167,9 @@ h2 { font-size: 1.375rem; }
 
 .status-badge {
     display: inline-block;
-    padding: 0.15rem 0.55rem;
+    padding: 4px 8px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
     border: 1px solid var(--color-border);
     background: var(--color-accent-soft);
@@ -211,7 +211,8 @@ h2 { font-size: 1.375rem; }
 }
 
 .field label {
-    font-weight: 700;
+    font-size: 0.8125rem;
+    font-weight: 600;
 }
 
 .field input,
@@ -961,6 +962,10 @@ h2 { font-size: 1.375rem; }
 }
 
 .item-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     font-size: 1.25rem;
     line-height: 1.2;
     margin: 0;
@@ -973,7 +978,7 @@ h2 { font-size: 1.375rem; }
     overflow: hidden;
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
 }
 
 .item-price-row {
@@ -993,14 +998,14 @@ h2 { font-size: 1.375rem; }
 
 .item-price .unit {
     color: var(--color-muted);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 400;
 }
 
 .item-deposit {
     margin: 0;
     color: var(--color-muted);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     white-space: nowrap;
 }
 
@@ -1011,7 +1016,7 @@ h2 { font-size: 1.375rem; }
     padding: 0;
     list-style: none;
     color: var(--color-muted);
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
 }
 
 .item-card .secondary-action {
@@ -1209,7 +1214,7 @@ h2 { font-size: 1.375rem; }
 
 .meta-grid dt {
     color: var(--color-muted);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -1340,4 +1345,100 @@ h2 { font-size: 1.375rem; }
         grid-column: 1;
         grid-row: 2;
     }
+}
+
+/* Kartu katalog: klik penuh, badge ketersediaan, rating ringkas */
+.item-card {
+    position: relative;
+}
+
+.item-photo-wrap {
+    position: relative;
+}
+
+.item-photo-wrap > .status-badge {
+    position: absolute;
+    inset-block-start: var(--space-3);
+    inset-inline-start: var(--space-3);
+}
+
+.item-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.item-card .secondary-action {
+    position: relative;
+    z-index: 1;
+}
+
+.item-rating {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+}
+
+.item-rating .stars {
+    color: var(--color-bronze);
+    letter-spacing: 0.06em;
+}
+
+/* State loading tombol */
+.primary-action.is-loading,
+.secondary-action.is-loading,
+.danger-action.is-loading {
+    cursor: progress;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.primary-action.is-loading::before,
+.secondary-action.is-loading::before,
+.danger-action.is-loading::before {
+    content: "";
+    inline-size: 16px;
+    block-size: 16px;
+    margin-inline-end: var(--space-2);
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--radius-full);
+    animation: sewakampus-spin 800ms linear infinite;
+}
+
+@keyframes sewakampus-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .primary-action.is-loading::before,
+    .secondary-action.is-loading::before,
+    .danger-action.is-loading::before {
+        animation-duration: 2s;
+    }
+}
+
+.price-breakdown dd,
+.summary-list strong,
+.item-price,
+.price-large {
+    font-variant-numeric: tabular-nums;
+}
+
+.field-hint {
+    font-size: 0.8125rem;
+}
+
+/* Jaga rasio kartu: gambar absolut agar tinggi intrinsik tidak mendorong kartu. */
+.item-card .item-photo {
+    position: relative;
+    overflow: hidden;
+}
+
+.item-card .item-photo img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
 }

@@ -209,8 +209,27 @@ document.addEventListener('DOMContentLoaded', function () {
             hero.alt = button.getAttribute('data-gallery-alt') || hero.alt;
 
             document.querySelectorAll('[data-gallery-src]').forEach(function (other) {
-                other.classList.toggle('is-current', other === button);
+                const current = other === button;
+                other.classList.toggle('is-current', current);
+                other.setAttribute('aria-pressed', current ? 'true' : 'false');
             });
         });
     });
+});
+
+// State loading saat form dikirim: cegah klik ganda dan tampilkan spinner.
+document.addEventListener('submit', function (event) {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) {
+        return;
+    }
+
+    const button = event.submitter || form.querySelector('button[type="submit"]');
+    if (!button || button.classList.contains('is-loading')) {
+        return;
+    }
+
+    button.classList.add('is-loading');
+    button.setAttribute('aria-busy', 'true');
+    button.disabled = true;
 });

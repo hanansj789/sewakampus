@@ -57,7 +57,9 @@
                                     <button type="button"
                                             @class(['gallery-thumb', 'is-current' => $loop->first])
                                             data-gallery-src="{{ route('items.photos.show', [$item, $photo]) }}"
-                                            data-gallery-alt="Foto {{ $item->title }} {{ $loop->iteration }}">
+                                            data-gallery-alt="Foto {{ $item->title }} {{ $loop->iteration }}"
+                                            aria-label="Tampilkan foto {{ $loop->iteration }} dari {{ $visiblePhotos->count() }}"
+                                            aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
                                         <img src="{{ route('items.photos.show', [$item, $photo]) }}"
                                              alt="" width="160" height="160" loading="lazy">
                                     </button>
@@ -145,7 +147,7 @@
                                        value="{{ old('start_date') }}"
                                        aria-describedby="date-help"
                                        @error('start_date') aria-invalid="true" aria-describedby="start-error" @enderror>
-                                @error('start_date')<p class="field-error" id="start-error">{{ $message }}</p>@enderror
+                                @error('start_date')<p class="field-error" role="alert" id="start-error">{{ $message }}</p>@enderror
                             </div>
 
                             <div class="field">
@@ -156,7 +158,7 @@
                                        value="{{ old('end_date') }}"
                                        aria-describedby="date-help"
                                        @error('end_date') aria-invalid="true" aria-describedby="end-error" @enderror>
-                                @error('end_date')<p class="field-error" id="end-error">{{ $message }}</p>@enderror
+                                @error('end_date')<p class="field-error" role="alert" id="end-error">{{ $message }}</p>@enderror
                             </div>
                         </div>
 
@@ -164,7 +166,7 @@
                             <label for="renter_note">Catatan untuk pemilik (opsional)</label>
                             <textarea id="renter_note" name="renter_note" rows="2" maxlength="500"
                                       @error('renter_note') aria-invalid="true" aria-describedby="note-error" @enderror>{{ old('renter_note') }}</textarea>
-                            @error('renter_note')<p class="field-error" id="note-error">{{ $message }}</p>@enderror
+                            @error('renter_note')<p class="field-error" role="alert" id="note-error">{{ $message }}</p>@enderror
                         </div>
 
                         <button class="primary-action" type="submit">Kirim pengajuan</button>

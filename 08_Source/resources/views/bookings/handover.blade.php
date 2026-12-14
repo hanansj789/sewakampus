@@ -100,7 +100,7 @@
                 <div class="field">
                     <label for="out-photo">Foto kondisi</label>
                     <input id="out-photo" name="photo" type="file" accept="image/jpeg,image/png" required>
-                    @error('photo')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('photo')<p class="field-error" role="alert">{{ $message }}</p>@enderror
                 </div>
                 <button class="primary-action" type="submit">Simpan serah terima</button>
             </form>
@@ -125,7 +125,7 @@
                 <div class="field">
                     <label for="return-photo">Foto kondisi</label>
                     <input id="return-photo" name="photo" type="file" accept="image/jpeg,image/png" required>
-                    @error('photo')<p class="field-error">{{ $message }}</p>@enderror
+                    @error('photo')<p class="field-error" role="alert">{{ $message }}</p>@enderror
                 </div>
                 <button class="primary-action" type="submit">Simpan pengembalian</button>
             </form>
