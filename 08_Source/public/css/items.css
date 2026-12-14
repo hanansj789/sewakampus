@@ -1585,6 +1585,18 @@ h2 { font-size: 1.375rem; }
     white-space: nowrap;
 }
 
+/* Dashboard admin: dua baris pihak (penyewa dan pemilik) dalam satu sel */
+.party-line {
+    display: block;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+.party-line.is-muted {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+}
+
 @media (max-width: 768px) {
     .dashboard-table thead {
         display: none;
