@@ -41,7 +41,7 @@ Sisakan 3–5 menit untuk tanya jawab. Jangan menambah fitur di luar lima Must.
 | Jebakan | Jawaban jujur |
 |---|---|
 | "KTM-nya di mana?" | "Verifikasi KTM masuk kategori Should, belum dibangun. Saat ini akun diverifikasi lewat admin platform." |
-| "Fotonya banyak kosong" | "Sebagian data seed belum punya berkas foto; unggahan nyata lewat form berjalan dan tersimpan." |
+| "Fotonya banyak kosong" | "Katalog memakai gambar demo berlisensi bebas, bukan foto asli barang. Unggahan nyata lewat form berjalan dan tersimpan." |
 | "UAT-nya kapan?" | "UAT asinkron 13 Desember 2026, 3 peserta, SUS rata-rata 75,83. Metodenya unmoderated, bukan tatap muka." |
 | "Ini sudah production?" | "Belum. Ini staging sementara lewat tunnel; batasnya tercatat di bukti staging." |
 | "Kalau internet mati?" | "Demo lokal di `127.0.0.1:8000`; screenshot bukti tersedia di `docs/screenshots/after/`." |
@@ -51,4 +51,5 @@ Sisakan 3–5 menit untuk tanya jawab. Jangan menambah fitur di luar lima Must.
 - Ganti kata sandi akun demo yang pernah tercetak di log otomasi.
 - Pastikan laptop tidak sleep; matikan pembaruan otomatis.
 - Simpan salinan `.env` staging supaya bisa dikembalikan.
+- Foto demo: sumber dan lisensi di `07_Evidence/P15-Demo-Photo-Credits.md`; berkas hanya ada di disk privat laptop ini.
 - Buka `07_Evidence/P15-Gate-3.md` untuk daftar butir yang belum selesai: latihan pitch dan peer review.
