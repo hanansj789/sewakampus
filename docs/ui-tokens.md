@@ -242,3 +242,4 @@ Screenshot before/after: `docs/screenshots/`.
 - **Dashboard:** KPI dan tabel pengajuan terbaru memakai data nyata melalui `App\View\Composers\DashboardComposer`; tidak ada angka karangan. Tabel berubah menjadi daftar kartu di ≤768 px.
 - **KTM:** belum ada rute/controller/alur unggah. UI hanya menambahkan arahan "Hubungi admin platform untuk verifikasi KTM"; tidak ada tautan palsu.
 - **Verifikasi:** 80 tes lulus (252 assertion), Pint lulus, tanpa scroll horizontal 360/768/1440.
+- **Navbar sticky:** pembungkus `.site-header-shell` full-width, tinggi 64 px, latar kanvas, border bawah; isi tetap di kolom 1296 px. `scroll-margin-top` 5rem pada target anchor. Diverifikasi `position: sticky`, `top: 0` pada scroll 700 px.
