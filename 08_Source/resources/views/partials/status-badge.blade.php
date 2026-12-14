@@ -10,6 +10,7 @@
         'HANDED_OVER' => 'Barang diserahkan',
         'RETURNED' => 'Dikembalikan',
         'COMPLETED' => 'Selesai',
+        'DISPUTED' => 'Sengketa',
     ];
     $label = $labels[$status] ?? $status;
 @endphp

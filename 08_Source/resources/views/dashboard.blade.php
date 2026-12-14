@@ -8,10 +8,9 @@
         <h1 id="page-title">Halo, {{ auth()->user()->full_name }}</h1>
         <p class="intro">
             {{ $pageRole === 'ADMIN'
-                ? 'Pantau katalog dan pengajuan yang masuk. Verifikasi KTM belum tersedia di layar ini.'
+                ? 'Pantau katalog dan pengajuan yang masuk.'
                 : 'Mulai dari katalog untuk mencari barang, atau tawarkan barang yang ingin Anda sewakan.' }}
         </p>
-        <p class="role-line">Peran akun: <strong>{{ $pageRole === 'ADMIN' ? 'Admin' : 'Mahasiswa' }}</strong></p>
     </section>
 
     @if (! empty($stats))
