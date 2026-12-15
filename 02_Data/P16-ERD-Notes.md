@@ -65,3 +65,10 @@ ORDER BY TABLE_NAME, COLUMN_NAME;
 ```
 
 Hasil yang benar: 22 baris. Jika berbeda, ERD dan laporan harus diperbarui.
+
+## 6. Audit terhadap database aktual (16 Desember 2026)
+
+- Dicek langsung ke MySQL `sewakampus` (port 3311) lewat `information_schema`: 14 tabel, 2 view (`v_item_rating`, `v_booking_status_summary`), 22 foreign key, 151 kolom.
+- Nama tabel, urutan kolom, primary key (semua `id bigint unsigned`), dan daftar foreign key cocok dengan `001_init.sql`.
+- ERD digambar dari tipe kolom aktual database (termasuk `unsigned` pada 41 kolom dan `tinyint(1)` untuk dua kolom boolean yang di DDL ditulis `BOOLEAN`).
+- Selisih tidak ditemukan setelah penyesuaian tipe tampilan tersebut.
