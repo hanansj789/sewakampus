@@ -97,3 +97,17 @@ Papan ini tidak diubah kartunya. Yang ditambahkan hanya keadaan P15 agar tidak b
 - Verifikasi database: satu transaksi selesai dengan OUT/RETURN dan rating; satu transaksi berhenti di `HANDED_OVER` karena penyewa tidak mengonfirmasi pengembalian.
 - Gate 3 butir 2 berubah dari "belum" menjadi "ada, laporan + skor; belum dinilai dosen". Butir 5 tetap menunggu latihan pitch dan peer review.
 - Spreadsheet respons: `https://docs.google.com/spreadsheets/d/1BK3uzUD_kKbl1Tjs_Vqjtp27XtEZ3g2igzQizRdztwY/edit`.
+
+## Pembaruan 14 Desember 2026 — tata letak laporan P16
+
+- DOCX dan PDF laporan akhir dirapikan tanpa menulis ulang isi: penomoran Romawi untuk halaman depan, angka Arab mulai Bab 1, Heading 1 rata tengah, tabel dinormalkan ke 14 cm, tabel AI memuat OpenCode/ChatGPT/Gemini, dan halaman Identitas Kelompok ditambahkan.
+- Hasil: PDF 66 halaman (halaman depan i–xi, Bab 1 di halaman 1), tanpa halaman kosong dan tanpa teks melewati margin.
+- Bukti: `LAPORAN-P16/LaporanAkhir_R001_SewaKampus.pdf`; catatan perubahan di `SEWAKAMPUS/P13-STATUS.md`.
+- Belum: 8.2, 8.4, tanda tangan, Lampiran E, dan nama anggota pada kolom "Anggota pengguna" tabel AI.
+
+## Pembaruan 14 Desember 2026 — laporan v2 dari template
+
+- Laporan dibangun ulang dari salinan template dosen menjadi `LaporanAkhir_R001_SewaKampus_v2.docx` dan `.pdf` (62 halaman).
+- Tabel 1.3, 1.5, 2.2, 2.3, dan 5.3 disamakan dengan kolom template; Lembar Pengesahan memakai satu baris per dosen.
+- Gambar baru disimpan di `07_Evidence/P16-Figures/`: peta pengaruh–kepentingan, Motivation viewpoint, struktur tim, peta kapabilitas, dan arsitektur transisi.
+- Verifikasi: halaman depan i–x, Bab 1 mulai halaman 1, tanpa halaman kosong, tanpa teks keluar margin, seluruhnya Times New Roman.
