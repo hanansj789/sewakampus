@@ -9,6 +9,8 @@ return [
     'in' => 'Pilihan :Attribute tidak sah.',
     'exists' => ':Attribute yang dipilih tidak tersedia.',
     'image' => ':Attribute harus berupa gambar.',
+    'uploaded' => ':Attribute gagal diunggah. Pastikan ukuran berkas tidak melebihi batas server.',
+    'file' => ':Attribute harus berupa berkas.',
     'mimes' => ':Attribute harus berformat :values.',
     'date_format' => 'Format :Attribute harus :format.',
     'after_or_equal' => ':Attribute harus setelah atau sama dengan :date.',
