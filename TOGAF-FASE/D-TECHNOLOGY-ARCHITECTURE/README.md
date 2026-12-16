@@ -14,4 +14,4 @@ Deployment aktual/target, technology viewpoint, NFR, baseline keamanan, TCO, ADR
 - [P16-Deployment-Detailed.png](P16-Deployment-Detailed.png)
 - [P16-Deployment-Target.png](P16-Deployment-Target.png)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).

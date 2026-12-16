@@ -10,4 +10,4 @@ Roadmap/migrasi, UAT/SUS, template SUS, matriks keterlacakan (Bab 6.3–6.6 lapo
 - [P15-UAT-Plan.md](P15-UAT-Plan.md)
 - [P15-UAT-SUS.md](P15-UAT-SUS.md)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).

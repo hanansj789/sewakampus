@@ -16,4 +16,4 @@ Folder ini mengelompokkan artefak SewaKampus menurut fase TOGAF ADM agar mudah d
 | [H-ARCHITECTURE-CHANGE-MANAGEMENT](H-ARCHITECTURE-CHANGE-MANAGEMENT/README.md) | H | Bab 7.4 |
 | [REQUIREMENTS-MANAGEMENT](REQUIREMENTS-MANAGEMENT/README.md) | Lintas fase | Bab 6.5 |
 
-Peta lengkap dengan tautan bukti: [P16-PETA-ARTEFAK-TOGAF.md](../06_Governance/P16-PETA-ARTEFAK-TOGAF.md)
+Setiap folder berisi README berisi daftar artefak dan rujukan bab laporan.

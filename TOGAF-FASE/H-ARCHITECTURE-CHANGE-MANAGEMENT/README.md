@@ -9,4 +9,4 @@ Rencana tata kelola pasca-proyek, papan tugas, bukti serah terima, gate 3 (Bab 7
 - [P15-Gate-3.md](P15-Gate-3.md)
 - [P16-REPO-CLEANUP.md](P16-REPO-CLEANUP.md)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).

@@ -9,4 +9,4 @@ Kerangka kerja arsitektur tim: charter, peran, prinsip arsitektur P-01–P-06 (B
 - [P13-Team-Charter.md](P13-Team-Charter.md)
 - [P13-Team-Charter.pdf](P13-Team-Charter.pdf)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).

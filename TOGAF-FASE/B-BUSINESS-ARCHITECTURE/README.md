@@ -15,4 +15,4 @@ BMC, BPMN as-is dan to-be final, use case, user stories, model bisnis (Bab 3 lap
 - [P16-BPMN-To-Be.png](P16-BPMN-To-Be.png)
 - [P16-Business-Model.md](P16-Business-Model.md)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).

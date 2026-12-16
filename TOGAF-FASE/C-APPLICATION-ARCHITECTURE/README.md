@@ -11,4 +11,4 @@ Application Cooperation viewpoint, openapi.yaml 26 endpoint, struktur aplikasi, 
 - [Route-Endpoint.md](Route-Endpoint.md)
 - [openapi.yaml](openapi.yaml)
 
-Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (lihat `P16-PETA-ARTEFAK-TOGAF.md` di folder 06_Governance).
+Salinan ini adalah snapshot untuk memudahkan pencarian artefak per fase. Sumber asli tetap berada di folder domain masing-masing (00_Vision sampai 09_Pitch).
