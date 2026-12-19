@@ -1,4 +1,4 @@
-**Status:** Ada. Catatan pembersihan repo, 13 Desember 2026.
+**Status:** Ada. Catatan pembersihan repo, 13 Desember 2026; diperbarui 19 Desember 2026.
 
 # P16 — Pembersihan Repo
 
@@ -63,3 +63,13 @@ Tidak ada berkas bukti, kode, atau dokumen yang dihapus di luar daftar ini.
 2. Jangan menaruh nama, NIM, kata sandi, atau `.env` di repo.
 3. Bukti baru harus punya tanggal dan bisa dibuka; path target bukan bukti.
 4. Sebelum menyerahkan repo, jalankan `git status` dan pastikan tidak ada berkas sementara.
+
+## 7. Pembersihan akhir repo — 19 Desember 2026
+
+- `README.md` diperbarui ke status final P16: hasil lima Must, angka UAT/SUS, tiga umpan balik Demo Day, tautan berkas final, struktur repo, stack aktual vs target, dan batas risiko.
+- `CONTRIBUTING.md` diperbarui: PR masuk ke `main`, branch kerja dihapus setelah merge, dan fase GitHub dinyatakan sudah berjalan.
+- `CODEOWNERS` diisi akun kontributor terverifikasi: `hanansj789`, `fharellspv006`, `fazalshj622-del`, `mahesa778`.
+- `08_Source/README.md` dan `08_Source/docs/panduan-pengguna.md` diperbarui dari catatan scaffold P14 ke status aplikasi P16.
+- Dihapus karena basi/duplikat: `09_Pitch/P15-Dry-Run-Pitch.md` (naskah dry-run 10 slide sebelum deck final 11 slide), `08_Source/docs/PROGRAMMER-HANDOFF.md` (handoff internal scaffold P14), serta `.gitkeep` pada folder yang sudah berisi.
+- Pull Request #137 (`TOGAF-FASE/`, salinan 67 berkas yang tidak dirujuk laporan final) ditutup; branch sementara yang sudah merge dibersihkan. Branch tetap `main` dan `dev` dipertahankan.
+- Tidak ada artefak bukti, kode, atau berkas final laporan yang dihapus pada pembersihan ini.

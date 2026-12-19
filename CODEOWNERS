@@ -1,13 +1,19 @@
 # CODEOWNERS — SewaKampus
 #
-# File ini sengaja belum berisi aturan.
-# Handoff §6 mewajibkan username GitHub yang sebenarnya, bukan karangan.
-# Akun pemilik repo dan reviewer belum ditetapkan (lihat DECISIONS.md SK-005),
-# sehingga pengisian ditunda sampai remote GitHub pertama dibuat.
-#
-# Rencana saat diisi:
-#   *       @pemilik
-#   /00_Vision/   @hanan
-#   /02_Data/     @fazha
-#   /04_Technology/ @mahesa
-#   /01_Business/ @fharel
+# Akun kontributor terverifikasi di repo hanansj789/sewakampus:
+#   Hanan  — @hanansj789       (CEO / Product Owner, governance)
+#   Fharel — @fharellspv006    (System Analyst & UI/UX)
+#   Fazha  — @fazalshj622-del  (Programmer & Database Architect)
+#   Mahesa — @mahesa778        (Network / DevOps & QA)
+
+*                 @hanansj789
+/00_Vision/       @hanansj789 @fharellspv006
+/01_Business/     @fharellspv006 @hanansj789
+/02_Data/         @fazalshj622-del @hanansj789
+/03_Application/  @fharellspv006 @fazalshj622-del
+/04_Technology/   @mahesa778 @fazalshj622-del
+/05_Opportunities/ @hanansj789 @mahesa778
+/06_Governance/   @hanansj789
+/07_Evidence/     @hanansj789 @fharellspv006
+/08_Source/       @fazalshj622-del @mahesa778
+/09_Pitch/        @hanansj789 @mahesa778

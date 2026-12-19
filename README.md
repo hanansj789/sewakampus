@@ -1,59 +1,64 @@
 # SewaKampus Architecture Repository
 
-Repositori kerja arsitektur dan MVP SewaKampus untuk sprint P13–P16, Kelas R001, Kelompok 1.
+Repositori arsitektur enterprise dan MVP **SewaKampus** untuk sprint P13–P16, Kelas R001, Kelompok 1, mata kuliah Arsitektur Sistem Perusahaan.
 
-**Status:** 24 November 2026. P13 dan PR sebelum P14 selesai secara internal; Gate 1 belum dinilai dosen. Lima Must belum diimplementasikan.
+**Status:** Final P16 (18 Desember 2026). Disusun dengan TOGAF ADM 10 dan dimodelkan dengan ArchiMate 3.2, BPMN 2.0, serta UML 2.5.1. Status penilaian dosen tidak diisi di repo ini.
 
-## 1. Ringkasan status
+## 1. Ringkasan akhir P13–P16
 
-| Kelompok | Status internal |
+| Area | Hasil akhir |
 |---|---|
-| P13 (15 butir) | 15/15 Selesai |
-| PR sebelum P14 (8 butir) | 8/8 Selesai |
-| P14–P16 (12 butir) | Belum; menunggu Gate 1 |
-| Total matriks | 23 Selesai, 1 Ada, 3 Sebagian, 8 Belum |
+| Lima fitur Must | Listing barang, ketersediaan/kalender, pengajuan dan persetujuan, serah terima OUT/RETURN dengan foto, serta rating/ulasan |
+| Data | 14 tabel, 151 kolom, 22 foreign key, 2 view; ERD final sudah dicocokkan ke MySQL 8.0.43 `sewakampus` |
+| Aplikasi | Laravel 11, MySQL 8, Keycloak 26 (OIDC + PKCE); 80 tes otomatis dengan 252 assertion |
+| UAT P15 | 3 pengguna proksi mahasiswa di luar tim, asinkron dan tanpa rekaman, 13 Desember 2026; SUS rata-rata **75,83** (P1 72,5; P2 65; P3 90); 12/15 kasus black-box lulus, 3 terblokir fitur admin yang belum dibangun. **Bukan validasi mitra.** |
+| Demo Day P16 | Panel dosen memberi tiga umpan balik: fitur rekap admin, peningkatan UI/UX + landing page, serta menu Manajemen di admin berisi grafik peminjaman bulan ini vs bulan kemarin untuk menilai untung/rugi. Ketiganya dicatat sebagai backlog pasca-P16. |
+| Batas yang diakui | Verifikasi KTM, sengketa, deposit nyata, notifikasi email, dan layar admin lanjutan belum selesai; staging demo berjalan di satu laptop melalui Cloudflare tunnel. |
 
-Status “Selesai” berarti artefak lengkap, sudah direview silang internal (SK-024), dan diterima pemilik. Ini **bukan** penilaian dosen.
+Rincian lengkap ada di laporan akhir dan bukti yang ditautkan di bawah.
 
-## 2. Dokumen yang paling sering dibuka
+## 2. Berkas final yang paling sering dibuka
 
 | Kebutuhan | File |
 |---|---|
-| Brief dan naskah Gate 1 | `06_Governance/P13-Gate-1-Brief.md` |
-| Checklist Gate 1 | `06_Governance/P13-Gate-1-Checklist.md` |
-| Papan kerja dan bukti | `07_Evidence/P13-Work-Board.md` |
-| Bukti login dan role | `07_Evidence/PR14-06-Local-Login-Role-Run-Log.md` |
-| Triage keamanan | `07_Evidence/P14-Security-Audit-Triage.md` |
-| Verifikasi database | `07_Evidence/PR14-04-DB-Verification-Run.md` |
-| Handoff programmer | `08_Source/docs/PROGRAMMER-HANDOFF.md` |
-| Cara menjalankan aplikasi | `08_Source/README.md` |
-| Runbook stack lokal | `04_Technology/P13-Local-Stack-Runbook.md` |
-| Diagram use case | `01_Business/P13-Use-Case-Diagram.png` |
+| Laporan akhir (PDF final) | [`09_Pitch/LaporanAkhir_R001_SewaKampus.pdf`](09_Pitch/LaporanAkhir_R001_SewaKampus.pdf) |
+| Laporan akhir (DOCX editable) | [`09_Pitch/LaporanAkhir_R001_SewaKampus_v3.docx`](09_Pitch/LaporanAkhir_R001_SewaKampus_v3.docx) |
+| Lembar Pengesahan bertanda tangan | [`09_Pitch/Lembar-Pengesahan-R001-SewaKampus.pdf`](09_Pitch/Lembar-Pengesahan-R001-SewaKampus.pdf) |
+| Deck Demo Day P16 | [`09_Pitch/P16-Demo-Day-Deck-SewaKampus.pdf`](09_Pitch/P16-Demo-Day-Deck-SewaKampus.pdf) |
+| Naskah presentasi | [`09_Pitch/Naskah-Presentasi-Mahesa-P16-SewaKampus.pdf`](09_Pitch/Naskah-Presentasi-Mahesa-P16-SewaKampus.pdf) |
+| Laporan UAT dan SUS | [`07_Evidence/P15-UAT-SUS.md`](07_Evidence/P15-UAT-SUS.md) |
+| Panduan UAT peserta | [`07_Evidence/P15-UAT-Kit/README-PAKET-UAT.md`](07_Evidence/P15-UAT-Kit/README-PAKET-UAT.md) |
+| Catatan ERD final dan rekonsiliasi skema | [`02_Data/P16-ERD-Notes.md`](02_Data/P16-ERD-Notes.md) |
+| ERD final | [`02_Data/P16-ERD-Final.png`](02_Data/P16-ERD-Final.png) |
+| BPMN As-Is dan To-Be (satu file dua halaman) | [`01_Business/P16-BPMN-SewaKampus.drawio`](01_Business/P16-BPMN-SewaKampus.drawio) |
+| Deployment aktual, target, dan batasnya | [`04_Technology/P16-Deployment-Detailed.md`](04_Technology/P16-Deployment-Detailed.md) |
+| Menjalankan aplikasi | [`08_Source/README.md`](08_Source/README.md) |
+| Panduan pengguna aplikasi | [`08_Source/docs/panduan-pengguna.md`](08_Source/docs/panduan-pengguna.md) |
+| Catatan pembersihan repo | [`06_Governance/P16-REPO-CLEANUP.md`](06_Governance/P16-REPO-CLEANUP.md) |
 
-## 3. Stack
-
-Laravel 11, MySQL 8, Redis 7, MinIO, Keycloak 26 (OIDC + PKCE, Laravel sebagai BFF), Nginx, satu VPS Ubuntu dengan Docker Compose, Cloudflare, OpenAPI 3.1.
-
-Lokal saat ini: Laravel 11.57.1, MySQL 8.0.43, Keycloak 26.4.0. Redis, MinIO, dan Nginx belum dijalankan pada scaffold.
-
-## 4. Struktur repo
+## 3. Struktur repo
 
 | Folder | Isi |
 |---|---|
-| `00_Vision/` | Vision v1.0 dan MoSCoW |
-| `01_Business/` | BPMN, use case, user story, diagram use case, BMC |
-| `02_Data/` | ERD, kamus data, bukti 3NF |
-| `03_Application/` | struktur aplikasi, OpenAPI, wireframe, prototipe |
-| `04_Technology/` | topologi, NFR, security baseline, hosting, runbook |
-| `05_Opportunities/` | roadmap dan migration plan |
-| `06_Governance/` | audit, keputusan, DoD, charter, traceability, Gate 1 |
-| `07_Evidence/` | papan kerja, bukti uji, triage, notulen progres |
-| `08_Source/` | aplikasi Laravel 11, database SQL, tema Keycloak |
-| `09_Pitch/` | deck presentasi |
+| `00_Vision/` | Vision v1.0 dan MoSCoW lima Must |
+| `01_Business/` | BPMN, use case, user story, BMC, BPMN final P16 |
+| `02_Data/` | ERD, kamus data, bukti 3NF, catatan ERD final |
+| `03_Application/` | struktur aplikasi, OpenAPI, wireframe, prototipe UI |
+| `04_Technology/` | topologi, NFR, keamanan, hosting, TCO, deployment P16 |
+| `05_Opportunities/` | gap analysis, roadmap, rencana migrasi |
+| `06_Governance/` | ADR, Change Request, charter, DoD, traceability, gate, pembersihan repo |
+| `07_Evidence/` | papan kerja, bukti uji, UAT, SUS, restore test, screenshot |
+| `08_Source/` | aplikasi Laravel 11, SQL kanonik, tema Keycloak, tes |
+| `09_Pitch/` | laporan akhir, Lembar Pengesahan, deck, naskah presentasi |
+| `docs/` | catatan pendukung UI/token dan screenshot before–after |
 
-## 5. Menjalankan aplikasi
+## 4. Stack dan cara menjalankan
 
-Panduan lengkap ada di `08_Source/README.md`. Ringkasnya:
+**Demo aktual P16:** Laravel 11 + MySQL 8.0.43 + Keycloak 26 (H2, mode pengembangan) di satu laptop, diakses lewat Cloudflare tunnel. Tidak ada Nginx, Redis, MinIO, worker email, atau backup terjadwal pada demo.
+
+**Target produksi:** satu VPS Ubuntu dengan Docker Compose, Nginx, MySQL, Keycloak, Redis, MinIO, backup offsite, dan HTTPS (lihat `04_Technology/P16-Deployment-Detailed.md` serta laporan Bab 5).
+
+Ringkasan lokal:
 
 ```bash
 cd 08_Source
@@ -63,39 +68,28 @@ php artisan key:generate
 php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Butuh MySQL 8, Keycloak 26, dan realm `sewakampus`. Test:
+Butuh MySQL 8, Keycloak 26, dan realm `sewakampus`. Panduan lengkap ada di [`08_Source/README.md`](08_Source/README.md).
 
-```bash
-DB_PORT=3311 php artisan test
-```
+**Tautan demo publik:** `https://app.sewakampus.tech` (staging; hanya hidup saat laptop staging dan tunnel dinyalakan). Jika sedang tidak aktif, jalankan secara lokal sesuai panduan `08_Source/README.md`.
 
-Hasil terakhir: 16 passed, 70 assertions.
+## 5. Alur branch dan kontribusi
 
-## 6. Alur branch
+- `main` — rilis dan submission final.
+- `dev` — branch tetap yang dipertahankan sebagai riwayat integrasi; rilis P16 ada di `main`.
+- Branch kerja: `feature/*`, `docs/*`, `fix/*`. Semua perubahan lewat Pull Request ke `main`; branch dihapus setelah merge.
+- Commit memakai identitas anggota yang benar-benar mengerjakan. Panduan lengkap: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Akun kontributor terverifikasi: Hanan (`hanansj789`), Fharel (`fharellspv006`), Fazha (`fazalshj622-del`), Mahesa (`mahesa778`).
 
-- `main` dan `dev` adalah branch tetap.
-- Pekerjaan baru lewat branch role:
-  - `feature/ceo-governance`
-  - `feature/analyst-usecase`
-  - `feature/database-model`
-  - `feature/programmer-app`
-  - `feature/network-devops`
-- Commit memakai akun GitHub masing-masing anggota, bukan identitas tim.
-- Pull Request ke `dev`; `main` menerima merge dari `dev`.
+Remote publik: `https://github.com/hanansj789/sewakampus`. Jangan commit rahasia, `.env`, kata sandi, atau data pribadi.
 
-Remote **publik**: `https://github.com/hanansj789/sewakampus`. Repo ini bisa dibuka siapa saja; jangan commit rahasia atau data pribadi.
+## 6. Dokumen di luar repo ini
+
+`AGENTS.md`, `DECISIONS.md`, `P13-STATUS.md`, `P13-DELIVERABLE-MATRIX.md`, `CONTEXT-PACK.md`, `LAPORAN/`, `DESAIN/`, dan `Tanda Tangan Kelompok/` berada di folder induk `SEWAKAMPUS`, tidak ikut di repo GitHub ini.
 
 ## 7. Batas dan risiko
 
-- Gate 1 belum dinilai dosen; jangan mengisi status Hijau/Kuning/Merah.
-- Lima Must belum dibangun; implementasi menunggu Gate 1.
-- Scaffold login memakai Keycloak dev mode, bukan konfigurasi production.
-- `composer audit` masih menemukan 5 advisori Laravel 11; rincian dan kontrol ada di `07_Evidence/P14-Security-Audit-Triage.md`.
-- UAT P15 memakai tiga peserta proksi internal, bukan mitra eksternal dan bukan mitra independen.
-- Harga hosting memakai harga publik; enam butir biaya belum diverifikasi.
-
-## 8. Dokumen di luar repo ini
-
-`AGENTS.md`, `DECISIONS.md`, `P13-STATUS.md`, `P13-DELIVERABLE-MATRIX.md`, `CONTEXT-PACK.md`, `LAPORAN/`, `DESAIN/`, dan `Tanda Tangan Kelompok/` berada di folder induk `SEWAKAMPUS`, **tidak** ikut di repo GitHub ini. Tautan ke file tersebut tidak dapat dibuka dari GitHub.
-
-Jika dokumen induk perlu ikut terlihat di GitHub, salin ke folder `00_Project/` dan perbarui tautannya. Jangan mengubah folder induk secara diam-diam.
+- UAT memakai tiga pengguna proksi mahasiswa, bukan mitra institusi; hasilnya tidak boleh disebut validasi pasar atau validasi mitra independen.
+- Tiga umpan balik Demo Day (rekap admin, UI/UX + landing page, menu Manajemen/grafik bulanan) adalah backlog pasca-P16, belum fitur selesai.
+- Verifikasi KTM, sengketa, deposit nyata, dan notifikasi email adalah gap yang dicatat di laporan.
+- Staging bergantung pada satu laptop dan tunnel; URL publik dapat mengembalikan 502 saat staging mati.
+- Audit dependensi dan kontrol keamanan ada di `07_Evidence/P14-Security-Audit-Triage.md`; jangan menganggap temuan tersebut nol.

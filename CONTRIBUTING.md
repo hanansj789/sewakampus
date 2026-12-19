@@ -4,13 +4,13 @@ Berlaku untuk empat anggota Kelompok 1 dan siapa pun yang mengerjakan repo ini.
 
 ## Branch
 
-- `main` — rilis dan submission. Jangan commit langsung.
-- `dev` — integrasi. Jangan commit langsung.
+- `main` — rilis dan submission final. Jangan commit langsung.
+- `dev` — branch tetap historis; rilis P16 berada di `main`.
 - `feature/*` — fitur aplikasi.
 - `docs/*` — artefak arsitektur dan dokumen.
 - `fix/*` — perbaikan.
 
-Semua pull request masuk ke `dev`, kecuali sinkronisasi rilis `dev` ke `main`. Minimal satu reviewer selain penulis.
+Semua pull request masuk ke `main`. Branch kerja dihapus setelah merge. Minimal satu reviewer selain penulis.
 
 ## Commit
 
@@ -33,11 +33,11 @@ git config user.name "Nama Lengkap"
 git config user.email "email-yang-terverifikasi-di-akun-github"
 ```
 
-Commit fondasi Session 1 memakai identitas tim `SewaKampus Kelompok 1`, bukan nama anggota, karena tidak ada anggota yang mengerjakan bagian itu secara pribadi.
+Commit fondasi Session 1 memakai identitas tim `SewaKampus Kelompok 1`, bukan nama anggota, karena tidak ada anggota yang mengerjakan bagian itu secara pribadi. Setelah itu, commit memakai akun dan identitas anggota yang benar-benar bekerja.
 
 ## Satu laptop, empat akun GitHub
 
-Fase GitHub belum dimulai. Saat nanti dijalankan:
+Fase GitHub sudah berjalan (P13–P16). Sebelum commit dan push:
 
 1. Sebelum commit: periksa `git config user.name` dan `git config user.email` sudah milik orang yang bekerja.
 2. Sebelum push: `gh auth status`, lalu `gh auth switch --user <akun>`.

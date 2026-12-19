@@ -1,5 +1,5 @@
-**Status:** Ada. Panduan pengguna singkat, 27 November 2026.
-**Versi aplikasi:** P14, lima Must berjalan di staging.
+**Status:** Ada. Panduan pengguna P16, 27 November 2026; diperbarui 19 Desember 2026.
+**Versi aplikasi:** P16 final (lima fitur Must dan admin dasar).
 
 # Panduan Pengguna SewaKampus
 
@@ -95,6 +95,7 @@ Satu pengguna hanya bisa memberi satu rating per transaksi.
 - Sengketa dan pemotongan deposit.
 - Notifikasi email; notifikasi baru tercatat di sistem.
 - Halaman profil berisi semua ulasan pengguna.
+- Fitur rekap admin, menu Manajemen berisi grafik peminjaman bulanan dan ringkasan pendapatan–biaya, serta UI/UX dan landing page (backlog pasca-P16).
 
 ## 10. Bantuan
 

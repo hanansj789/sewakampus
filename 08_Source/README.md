@@ -1,8 +1,8 @@
-**Status:** Selesai. Login + role lokal dan tema Keycloak tersedia; alur Must belum dibuat.
+**Status:** Final P16. Aplikasi Laravel 11 + MySQL 8 + Keycloak 26 berisi lima fitur Must (listing, ketersediaan/kalender, pengajuan dan persetujuan, serah terima OUT/RETURN, rating) serta admin dasar.
 
-# Menjalankan SewaKampus secara lokal
+# Menjalankan SewaKampus (Laravel 11 + MySQL 8 + Keycloak 26)
 
-Panduan ini hanya menjalankan scaffold PR14-06: Laravel 11 sebagai BFF, Keycloak 26 untuk login OIDC, dan role STUDENT/ADMIN dari MySQL. Belum ada fitur listing, booking, handover, atau rating yang berjalan.
+Panduan ini menjalankan aplikasi SewaKampus secara lokal: Laravel 11 sebagai BFF, Keycloak 26 untuk login OIDC + PKCE, dan MySQL 8 untuk data aplikasi serta role. Arsitektur demo aktual dan target produksi ada di [`../04_Technology/P16-Deployment-Detailed.md`](../04_Technology/P16-Deployment-Detailed.md).
 
 ## Prasyarat
 
@@ -83,15 +83,15 @@ $env:DB_PORT = "3311"
 php artisan test
 ```
 
-Ganti `3311` dengan port MySQL lokal, atau hilangkan baris `$env:DB_PORT` untuk port default 3306. Suite menguji redirect OIDC, pemetaan akun aktif, penolakan email tak terverifikasi/akun nonaktif, pembatasan role, dan logout-state.
+Ganti `3311` dengan port MySQL lokal, atau hilangkan baris `$env:DB_PORT` untuk port default 3306. Suite mencakup login OIDC dan role, listing, ketersediaan/kalender, pengajuan dan persetujuan, serah terima OUT/RETURN, rating, serta admin dasar. Lihat folder `tests/` untuk cakupan aktual.
 
-## Batasan scaffold
+## Batasan dan gap yang diketahui
 
 - Login hanya lewat Keycloak. Laravel tidak menerima atau menyimpan kata sandi pengguna.
 - Halaman login memakai tema `sewakampus` di Keycloak, bukan halaman SIAKAD dan bukan form kata sandi Laravel.
 - User Keycloak harus dibuat terpisah dan emailnya cocok dengan seed lokal. Pendaftaran otomatis belum dibuat.
 - Penyewa, pemilik, dan admin adalah mahasiswa; admin adalah mahasiswa dengan role `ADMIN`.
-- Halaman dashboard hanya membuktikan login dan role. Fungsi Must belum dibangun.
-- `composer audit` masih menemukan 5 advisori Laravel 11; dua advisori Symfony sudah ditutup. Triage ada di `07_Evidence/P14-Security-Audit-Triage.md`.
-- Keycloak memakai H2/dev mode untuk laptop ini. Deployment production tetap memakai konfigurasi TRD, secret yang aman, HTTPS, dan database production.
-- Gate 1 belum dinilai dosen. Pekerjaan ini adalah pengecualian PR14-06/07 yang dicatat pada CR-003/SK-020; status gate tidak berubah.
+- Verifikasi KTM, sengketa, deposit nyata, notifikasi email, dan profil ulasan lengkap belum dibangun. Fitur rekap admin, menu Manajemen/grafik bulanan, serta UI/UX + landing page adalah backlog pasca-P16.
+- Demo/staging P16 berjalan di satu laptop melalui Cloudflare tunnel; Keycloak memakai H2/dev mode. Tidak ada Nginx, Redis, MinIO, worker email, atau backup terjadwal pada demo aktual. Target produksi ada di `../04_Technology/P16-Deployment-Detailed.md`.
+- Temuan audit dependensi dan kontrolnya ada di `../07_Evidence/P14-Security-Audit-Triage.md`; jangan menganggap temuan tersebut nol.
+- Status penilaian dosen tidak diisi di repo ini. Panduan pengguna: [`docs/panduan-pengguna.md`](docs/panduan-pengguna.md).
