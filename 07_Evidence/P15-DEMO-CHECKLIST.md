@@ -1,25 +1,23 @@
-**Status:** Ada. Checklist dan skrip demo 10 menit untuk presentasi akhir. Disusun 14 Desember 2026. Bukan penilaian gate.
+**Status:** Ada. Checklist dan skrip demo 10 menit untuk presentasi akhir. Disusun 14 Desember 2026; diperbarui 20–24 Desember 2026 untuk lingkungan Azure VM. Bukan penilaian gate.
 
 # P15 — Checklist Demo 10 Menit
 
-Dipakai H-30 menit sebelum tampil dan saat presentasi. Angka dan klaim mengikuti `P13-STATUS.md`; jangan menambah klaim di luar itu.
+Dipakai H-30 menit sebelum tampil dan saat presentasi. Sejak **20 Desember 2026** demo berjalan di VM Azure `vm-sewakampus`; langkah laptop lama dipertahankan sebagai arsip di `07_Evidence/P15-Staging-Restart.md`. Angka dan klaim mengikuti `P13-STATUS.md`; jangan menambah klaim di luar itu.
 
-## 1. H-30 menit
+## 1. H-30 menit (lingkungan Azure VM)
 
 | # | Langkah | Perintah / lokasi | Tanda berhasil |
 |---|---|---|---|
-| 1 | Nyalakan MySQL | `C:/Users/ASUS/tools/mysql8`, port 3311 | `mysqladmin ping` atau aplikasi bisa membuka katalog |
-| 2 | Nyalakan Keycloak | `kc.sh start-dev --http-port=8080 --hostname=<URL tunnel KC>` | well-known `200` |
-| 3 | Nyalakan Laravel | `php artisan serve --host=127.0.0.1 --port=8000` | `/login` `200` |
-| 4 | Nyalakan tunnel aplikasi | `cloudflared tunnel --url http://127.0.0.1:8000` | URL `trycloudflare` baru |
-| 5 | Nyalakan tunnel Keycloak | `cloudflared tunnel --url http://127.0.0.1:8080` | URL `trycloudflare` baru |
-| 6 | Selaraskan `.env` | `APP_URL`, `KEYCLOAK_SERVER_URL`, `KEYCLOAK_REDIRECT_URI` | `php artisan config:clear` |
-| 7 | Selaraskan client Keycloak | redirect URI + post-logout lewat Admin API | login berhasil |
-| 8 | Uji login | akun demo, bukan akun UAT | mendarat di `/student/dashboard` |
-| 9 | Uji cari katalog | `?q=kursi+lipat` | 1 hasil, bukan halaman kosong |
-| 10 | Siapkan tab | katalog, detail, pengajuan, dashboard | tidak perlu mengetik URL saat tampil |
+| 1 | Pastikan VM menyala | Azure Portal → `vm-sewakampus` (resource group `rg-sewakampus-prod`) | Power state `Running` |
+| 2 | Cek lima service | SSH ke VM lalu `systemctl is-active mysql nginx php8.4-fpm keycloak cloudflared-sewakampus` | semua `active` |
+| 3 | Cek endpoint aplikasi | `curl -s -o /dev/null -w '%{http_code}' https://app.sewakampus.tech/login` | `200` |
+| 4 | Cek discovery Keycloak | `curl -s -o /dev/null -w '%{http_code}' https://auth.sewakampus.tech/realms/sewakampus/.well-known/openid-configuration` | `200` |
+| 5 | Cek redirect OIDC | `curl -s -D - -o /dev/null https://app.sewakampus.tech/auth/keycloak/redirect \| grep -i '^location:'` | `302` ke `auth.sewakampus.tech` |
+| 6 | Uji login | akun demo, bukan akun UAT | mendarat di `/student/dashboard` |
+| 7 | Uji cari katalog | `?q=kursi+lipat` | 1 hasil, bukan halaman kosong |
+| 8 | Siapkan tab | katalog, detail, pengajuan, dashboard | tidak perlu mengetik URL saat tampil |
 
-Catatan: URL tunnel berubah setiap `cloudflared` dijalankan ulang. Jangan mencetak URL lama di slide tanpa dicek ulang.
+Catatan: domain tetap `app.sewakampus.tech` dan `auth.sewakampus.tech`; tidak ada lagi URL `trycloudflare` acak. Jika service mati, periksa `journalctl -u <service>` di VM. Jangan men-deallocate VM saat demo.
 
 ## 2. Skrip 10 menit
 
@@ -43,13 +41,14 @@ Sisakan 3–5 menit untuk tanya jawab. Jangan menambah fitur di luar lima Must.
 | "KTM-nya di mana?" | "Verifikasi KTM masuk kategori Should, belum dibangun. Saat ini akun diverifikasi lewat admin platform." |
 | "Fotonya banyak kosong" | "Katalog memakai gambar demo berlisensi bebas, bukan foto asli barang. Unggahan nyata lewat form berjalan dan tersimpan." |
 | "UAT-nya kapan?" | "UAT asinkron 13 Desember 2026, 3 peserta, SUS rata-rata 75,83. Metodenya unmoderated, bukan tatap muka." |
-| "Ini sudah production?" | "Belum. Ini staging sementara lewat tunnel; batasnya tercatat di bukti staging." |
-| "Kalau internet mati?" | "Demo lokal di `127.0.0.1:8000`; screenshot bukti tersedia di `docs/screenshots/after/`." |
+| "Ini sudah production?" | "Belum. Ini staging/demo di satu VM Azure, tidak lagi bergantung laptop; batasnya tercatat di `04_Technology/P16-Azure-Deployment.md`." |
+| "Kalau VM mati?" | "Layanan berjalan lewat systemd dan otomatis start setelah reboot; jika VM di-deallocate, nyalakan lagi dari Azure Portal." |
+| "Kalau internet mati?" | "Siapkan hotspot cadangan; screenshot bukti tersedia di `docs/screenshots/`." |
 
 ## 4. Sebelum tampil
 
 - Ganti kata sandi akun demo yang pernah tercetak di log otomasi.
-- Pastikan laptop tidak sleep; matikan pembaruan otomatis.
-- Simpan salinan `.env` staging supaya bisa dikembalikan.
-- Foto demo: sumber dan lisensi di `07_Evidence/P15-Demo-Photo-Credits.md`; berkas hanya ada di disk privat laptop ini.
-- Buka `07_Evidence/P15-Gate-3.md` untuk daftar butir yang belum selesai: latihan pitch dan peer review.
+- Pastikan VM tidak di-deallocate dan kelima service aktif.
+- Simpan salinan `.env` produksi di luar repo sebagai cadangan.
+- Foto demo: sumber dan lisensi di `07_Evidence/P15-Demo-Photo-Credits.md`; berkas ada di disk privat VM Azure.
+- Buka `07_Evidence/P15-Gate-3.md` untuk daftar butir historis yang belum selesai; untuk status deployment terkini lihat `04_Technology/P16-Azure-Deployment.md`.

@@ -1,6 +1,8 @@
-**Status:** Ada. Roadmap dan rencana migrasi per gate, 27 November 2026.
+**Status:** Ada. Roadmap dan rencana migrasi per gate, 27 November 2026; catatan realisasi migrasi ditambahkan 20–24 Desember 2026.
 
 # P15 — Architecture Roadmap dan Migration Plan
+
+**Pembaruan 20 Desember 2026:** langkah §5.2 (aplikasi dari laptop ke VPS) sudah dijalankan ke VM Azure for Students `vm-sewakampus` (Ubuntu 24.04, region `indonesiacentral`, 1 GiB RAM + 4 GiB swap). Stack aktual memakai Nginx + PHP 8.4-FPM + MySQL 8 + Keycloak 26.4.0 (H2) + Cloudflare named tunnel, **bukan Docker Compose** seperti di rancangan; lihat `04_Technology/P16-Azure-Deployment.md`. Sisa gap: backup terjadwal/offsite, Keycloak H2, Redis/MinIO/worker, monitoring, HSTS/rate limit/MFA, dan uji beban.
 
 **Pemilik:** Hanan Rizqullah (CEO/PO)
 **Dasar:** TOGAF Phase E–F, `Skenario_Project ASP R001.txt` hlm. 24, 28, dan 32.

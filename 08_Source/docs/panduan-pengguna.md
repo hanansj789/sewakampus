@@ -1,4 +1,4 @@
-**Status:** Ada. Panduan pengguna P16, 27 November 2026; diperbarui 19 Desember 2026.
+**Status:** Ada. Panduan pengguna P16, 27 November 2026; diperbarui 19 Desember 2026; catatan deployment Azure diperbarui 24 Desember 2026.
 **Versi aplikasi:** P16 final (lima fitur Must dan admin dasar).
 
 # Panduan Pengguna SewaKampus
@@ -86,7 +86,7 @@ Satu pengguna hanya bisa memberi satu rating per transaksi.
 | Halaman 409 | Status transaksi sudah berubah. Muat ulang halaman. |
 | Tanggal ditolak | Rentang bertabrakan. Pilih tanggal lain. |
 | Foto ditolak | Pastikan JPG atau PNG dan kurang dari 5 MB. |
-| Alamat tidak bisa dibuka | Staging hanya hidup saat laptop panitia menyala. Hubungi panitia. |
+| Alamat tidak bisa dibuka | Aplikasi berjalan di server Azure; jika tidak bisa dibuka, hubungi panitia untuk memeriksa status layanan. |
 
 ## 9. Yang belum tersedia
 

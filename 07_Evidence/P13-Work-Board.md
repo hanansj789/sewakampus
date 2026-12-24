@@ -111,3 +111,11 @@ Papan ini tidak diubah kartunya. Yang ditambahkan hanya keadaan P15 agar tidak b
 - Tabel 1.3, 1.5, 2.2, 2.3, dan 5.3 disamakan dengan kolom template; Lembar Pengesahan memakai satu baris per dosen.
 - Gambar baru disimpan di `07_Evidence/P16-Figures/`: peta pengaruh–kepentingan, Motivation viewpoint, struktur tim, peta kapabilitas, dan arsitektur transisi.
 - Verifikasi: halaman depan i–x, Bab 1 mulai halaman 1, tanpa halaman kosong, tanpa teks keluar margin, seluruhnya Times New Roman.
+
+## Pembaruan 20–24 Desember 2026 — migrasi deployment ke Azure VM
+
+- Staging/demo SewaKampus dipindahkan dari laptop ke VM Azure for Students `vm-sewakampus` (resource group `rg-sewakampus-prod`, region `indonesiacentral`, Ubuntu 24.04, 1 GiB RAM + 4 GiB swap, disk 30 GB). Domain tetap `app.sewakampus.tech` dan `auth.sewakampus.tech` melalui Cloudflare named tunnel.
+- Stack aktual: Nginx 1.24.0, PHP 8.4.28 FPM, Laravel 11, MySQL 8.0.46, Keycloak 26.4.0 (H2), `cloudflared-sewakampus`; semua service systemd aktif dan enabled. Laptop tidak lagi menjalankan service staging.
+- Verifikasi 20 Des 2026 dan cek ulang endpoint 24 Des 2026: `/login` `200`, discovery Keycloak `200`, redirect OIDC `302`, login UAT P1 sampai `/student/dashboard`, `/items` dan gambar `200`. Data: 33 users, 39 items, 30 categories, 25 bookings; 57 berkas storage.
+- Dokumen baru: `04_Technology/P16-Azure-Deployment.md` dan `09_Pitch/P16-Adendum-Deployment-Azure.md`. Dokumen diselaraskan: `README.md`, `04_Technology/P16-Deployment-Detailed.md`, `08_Source/README.md`, `08_Source/docs/panduan-pengguna.md`, `07_Evidence/P15-DEMO-CHECKLIST.md`, `05_Opportunities/P15-Gap-Analysis.md`, `05_Opportunities/P15-Roadmap-Migration.md`, `06_Governance/CHANGE-REQUEST-LOG.md` (CR-009).
+- Laporan akhir P16 (60 halaman) tidak diubah; perbedaan deployment dicatat di addendum. Batas yang masih terbuka: satu VM tanpa replika, Keycloak H2, backup manual, belum ada Redis/MinIO/worker/monitoring/HSTS/rate limit/MFA/uji beban.

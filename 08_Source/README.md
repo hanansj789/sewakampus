@@ -2,7 +2,7 @@
 
 # Menjalankan SewaKampus (Laravel 11 + MySQL 8 + Keycloak 26)
 
-Panduan ini menjalankan aplikasi SewaKampus secara lokal: Laravel 11 sebagai BFF, Keycloak 26 untuk login OIDC + PKCE, dan MySQL 8 untuk data aplikasi serta role. Arsitektur demo aktual dan target produksi ada di [`../04_Technology/P16-Deployment-Detailed.md`](../04_Technology/P16-Deployment-Detailed.md).
+Panduan ini menjalankan aplikasi SewaKampus secara lokal: Laravel 11 sebagai BFF, Keycloak 26 untuk login OIDC + PKCE, dan MySQL 8 untuk data aplikasi serta role. Deployment aktual saat ini ada di VM Azure (lihat [`../04_Technology/P16-Azure-Deployment.md`](../04_Technology/P16-Azure-Deployment.md)); snapshot 13 Des 2026 dan target produksi ada di [`../04_Technology/P16-Deployment-Detailed.md`](../04_Technology/P16-Deployment-Detailed.md).
 
 ## Prasyarat
 
@@ -11,7 +11,7 @@ Panduan ini menjalankan aplikasi SewaKampus secara lokal: Laravel 11 sebagai BFF
 - MySQL 8.0.
 - Java 21 dan Keycloak 26 untuk login lokal.
 
-Docker tidak diperlukan untuk langkah lokal ini. Untuk staging/deployment, stack tetap satu VPS Ubuntu dengan Docker Compose sesuai TRD.
+Docker tidak diperlukan untuk langkah lokal ini. Target produksi tetap satu VPS Ubuntu dengan Docker Compose sesuai TRD. Deployment demo aktual sejak 20 Desember 2026 berjalan di VM Azure Ubuntu 24.04 dengan Nginx + PHP 8.4-FPM + MySQL 8 + Keycloak 26 (H2) + Cloudflare Tunnel, tanpa Docker Compose; lihat [`../04_Technology/P16-Azure-Deployment.md`](../04_Technology/P16-Azure-Deployment.md).
 
 ## 1. Siapkan database
 
@@ -92,6 +92,6 @@ Ganti `3311` dengan port MySQL lokal, atau hilangkan baris `$env:DB_PORT` untuk 
 - User Keycloak harus dibuat terpisah dan emailnya cocok dengan seed lokal. Pendaftaran otomatis belum dibuat.
 - Penyewa, pemilik, dan admin adalah mahasiswa; admin adalah mahasiswa dengan role `ADMIN`.
 - Verifikasi KTM, sengketa, deposit nyata, notifikasi email, dan profil ulasan lengkap belum dibangun. Fitur rekap admin, menu Manajemen/grafik bulanan, serta UI/UX + landing page adalah backlog pasca-P16.
-- Demo/staging P16 berjalan di satu laptop melalui Cloudflare tunnel; Keycloak memakai H2/dev mode. Tidak ada Nginx, Redis, MinIO, worker email, atau backup terjadwal pada demo aktual. Target produksi ada di `../04_Technology/P16-Deployment-Detailed.md`.
+- Staging/demo sejak 20 Desember 2026 berjalan di VM Azure `vm-sewakampus` (Ubuntu 24.04, 1 GiB RAM + 4 GiB swap) melalui Cloudflare named tunnel; tidak lagi bergantung laptop. Keycloak tetap memakai H2/dev mode. Nginx + PHP 8.4-FPM + MySQL 8 sudah berjalan, tetapi Redis, MinIO, worker email, backup terjadwal/offsite, HSTS, rate limit, dan MFA admin belum ada. Rincian dan batas: `../04_Technology/P16-Azure-Deployment.md`.
 - Temuan audit dependensi dan kontrolnya ada di `../07_Evidence/P14-Security-Audit-Triage.md`; jangan menganggap temuan tersebut nol.
 - Status penilaian dosen tidak diisi di repo ini. Panduan pengguna: [`docs/panduan-pengguna.md`](docs/panduan-pengguna.md).
