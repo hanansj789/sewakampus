@@ -1,5 +1,5 @@
-**Status:** Ada. Rencana UAT siap dijalankan, disusun 27 November 2026, diperbarui 4 Desember 2026.
-**Catatan:** UAT belum dijalankan dan belum ada skor SUS. Dijadwalkan Minggu, 6 Desember 2026, 19.00–20.30 WIB lewat Discord bersama tiga mahasiswa di luar tim; konfirmasi tertulis dan izin rekaman masih menunggu. Jadwal dan pembagian tugas ada di `P15-UAT-PELAKSANAAN.md`.
+**Status:** Ada. Rencana UAT disusun 27 November 2026, diperbarui 4 Desember 2026; pelaksanaan aktual 13 Desember 2026 dicatat 24 Desember 2026.
+**Catatan pelaksanaan aktual (24 Desember 2026):** UAT sudah dijalankan secara asinkron pada **13 Desember 2026** oleh **tiga pengguna proksi mahasiswa di luar tim** (P1, P2, P3). Laporan hasil dan skor SUS rata-rata **75,83** ada di `07_Evidence/P15-UAT-SUS.md`. Jadwal Minggu, 6 Desember 2026 di bawah adalah rencana awal; pelaksanaan final 13 Desember 2026. Metode unmoderated, tanpa rekaman layar; konfirmasi tertulis terpisah tidak tersedia.
 
 # P15 — Rencana dan Perangkat UAT SewaKampus
 

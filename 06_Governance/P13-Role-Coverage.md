@@ -57,11 +57,11 @@ Legenda:
 
 | Yang diminta | Bukti | Status |
 |---|---|---|
-| Topologi as-is & to-be di lokasi mitra | `04_Technology/P13-Topology-As-Is.md` (as-is kualitatif), `DESAIN/Phase D - SewaKampus.drawio` (to-be) | Sesuai dengan catatan: belum ada kunjungan/pengukuran lapangan; mitra adalah mahasiswa |
+| Topologi as-is & to-be di lokasi mitra | `04_Technology/P13-Topology-As-Is.md` (as-is kualitatif), `04_Technology/P13-Phase-D-Design.drawio` (to-be; salinan dari `DESAIN/Phase D - SewaKampus.drawio`) | Sesuai dengan catatan: belum ada kunjungan/pengukuran lapangan; mitra adalah mahasiswa |
 | Kebutuhan non-fungsional | `04_Technology/P13-NFR.md` | Sesuai |
 | Notulen stand-up | `07_Evidence/P13-Standup-Minutes.md` | Sesuai dengan catatan: catatan progres asinkron per jobdesc, bukan risalah rapat |
 | Dua opsi hosting beserta biaya | `04_Technology/P13-Hosting-Options.md` (empat opsi, termasuk Oracle Always Free $0) | Sesuai |
-| Draf deployment diagram | `DESAIN/Deployment - SewaKampus.png` | Sesuai; file berada di luar repo GitHub |
+| Draf deployment diagram | `04_Technology/P13-Deployment-Draft.png` | Sesuai; salinan dari `DESAIN/Deployment - SewaKampus.png` sudah masuk repo GitHub |
 
 ## 6. Gap yang masih terbuka
 
