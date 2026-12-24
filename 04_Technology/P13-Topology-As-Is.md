@@ -71,7 +71,7 @@ Untuk mitra perorangan, angka ini dipakai sebagai **konteks UAT**, bukan sebagai
 
 ## 5. Topologi to-be
 
-To-be tetap mengikuti `04_Technology/P13-Hosting-Options.md` dan `DESAIN/Phase D - SewaKampus.drawio`: satu VPS Ubuntu dengan Docker Compose, Cloudflare di depan, Nginx sebagai gateway, Laravel, MySQL, Redis, MinIO, dan Keycloak. Perangkat mahasiswa tetap laptop/ponsel melalui browser.
+To-be tetap mengikuti `04_Technology/P13-Hosting-Options.md` dan `04_Technology/P13-Phase-D-Design.drawio` (salinan dari `DESAIN/Phase D - SewaKampus.drawio`): satu VPS Ubuntu dengan Docker Compose, Cloudflare di depan, Nginx sebagai gateway, Laravel, MySQL, Redis, MinIO, dan Keycloak. Perangkat mahasiswa tetap laptop/ponsel melalui browser. Draf deployment diagram ada di `04_Technology/P13-Deployment-Draft.png` (salinan dari `DESAIN/Deployment - SewaKampus.png`).
 
 ## 6. Batas
 

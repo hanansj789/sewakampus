@@ -1,10 +1,12 @@
-**Status:** Selesai. Peserta proksi ditetapkan; tanggal kalender mengikuti jadwal P15.
+**Status:** Ada. Rencana peserta proksi, 24 November 2026; pelaksanaan aktual 13 Desember 2026 dicatat 24 Desember 2026.
 
 # PR14-01 — Konfirmasi Mitra dan Jadwal UAT
 
 **Tanggal:** 24 November 2026
 **Pemilik:** Hanan (CEO/PO)
 **Keputusan terkait:** SK-007 (pengguna proksi bila mitra eksternal belum ada), SK-021 (mitra UAT adalah mahasiswa)
+
+**Catatan pelaksanaan aktual (24 Desember 2026):** UAT dijalankan secara asinkron pada **13 Desember 2026** oleh **tiga pengguna proksi mahasiswa di luar tim** (P1, P2, P3), bukan anggota tim. Laporan dan skor SUS rata-rata 75,83 ada di `07_Evidence/P15-UAT-SUS.md`. Tidak ada rekaman layar dan tidak ada surat konfirmasi tertulis terpisah. Daftar nama internal di §2 adalah rencana awal 24 November 2026 yang tidak dipakai pada pelaksanaan final; nama dan NIM peserta final tidak ditulis di laporan.
 
 ## 1. Siapa mitranya
 
