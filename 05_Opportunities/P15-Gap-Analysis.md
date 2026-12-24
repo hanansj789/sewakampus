@@ -1,6 +1,8 @@
-**Status:** Ada. Analisis gap per domain, 27 November 2026.
+**Status:** Ada. Analisis gap per domain, 27 November 2026; catatan tindak lanjut ditambahkan 20–24 Desember 2026.
 
 # P15 — Gap Analysis per Domain
+
+**Pembaruan 20 Desember 2026:** G-14 (staging di laptop) sudah ditutup dengan migrasi ke VM Azure `vm-sewakampus`; lihat `04_Technology/P16-Azure-Deployment.md`. G-08 dan G-19 belum ditutup: backup database masih manual, Keycloak H2 hanya disalin saat migrasi dan belum punya ekspor/backup terjadwal. G-15, G-16, dan G-17 (rate limit, HSTS, MFA admin) juga belum ditutup. Tabel di bawah adalah snapshot historis 27 November 2026.
 
 **Pemilik:** Hanan Rizqullah (CEO/PO)
 **Dasar:** TXT hlm. 24 (PR sebelum P15) dan Phase E TOGAF.
